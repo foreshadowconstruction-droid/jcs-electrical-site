@@ -10,12 +10,13 @@ var JCS_SITE_ROOT = (function () {
 
 // ---------------------------------------------------------------------------
 // LEADS: the one place that sends every form on the site.
-// JCS_LEAD_URL is the JCS GoHighLevel inbound webhook address. While it is
-// empty, forms send nothing and show the "call or text us" message instead of
-// the thank-you page, so a lead is never lost silently.
+// JCS_LEAD_URL is the JCS GoHighLevel inbound webhook address (workflow
+// "Inbound Leads - New Website"). If it is ever empty or GoHighLevel rejects a
+// lead, the form shows the "call or text us" message instead of the thank-you
+// page, so a lead is never lost silently.
 // Never put an API key or token here: this file is public.
 // ---------------------------------------------------------------------------
-var JCS_LEAD_URL = '';
+var JCS_LEAD_URL = 'https://services.leadconnectorhq.com/hooks/BAYbN90etyZgMq6YR6Ki/webhook-trigger/42e5542e-8f1b-4007-993e-6e3adb92d1e1';
 
 var JCSLead = (function () {
   var KEY = 'jcs_first_touch';

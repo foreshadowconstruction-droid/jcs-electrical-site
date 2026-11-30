@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/styles.css?v=4">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
   <style>
@@ -264,7 +264,7 @@
     </div>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=4"></script>
 
   <script>
     (function () {
@@ -382,41 +382,22 @@
       }
 
       function submitQuiz() {
-        var parts = answers.name.split(' ');
-        var firstName = parts[0] || '';
-        var lastName = parts.slice(1).join(' ') || '';
         var notes = 'Quiz answers. Service: ' + answers.service + ' | Timeline: ' + answers.timeline;
 
-        var webhookPayload = {
-          locationId: 'iDdhTAYwVIzsWgprAeiV',
-          firstName: firstName,
-          lastName: lastName,
+        JCSLead.send({
           name: answers.name,
-          email: answers.email,
           phone: answers.phone,
+          email: answers.email,
           service: answers.service,
           timeline: answers.timeline,
           notes: notes,
-          source: 'Website Quiz Lead Form (Test Page)',
-          tags: ['Google-Ads-Lead', 'Website-Quiz-Lead'],
-          customFields: [
-            { id: '9zKDPiXPh3tePknC1S16', key: 'contact.service_needed', value: answers.service },
-            { id: 'VneiQBZ00NJvcxZLx9Ei', key: 'contact.job_notes', value: notes }
-          ]
-        };
-
-        var webhookUrl = 'https://services.leadconnectorhq.com/hooks/iDdhTAYwVIzsWgprAeiV/webhook-trigger/7BCqprofFmGXEaJCMxmW';
-
-        var webhookPromise = fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(webhookPayload)
-        }).catch(function (err) {
-          console.warn('Webhook post note:', err);
-        });
-
-        Promise.all([webhookPromise]).finally(function () {
-          window.location.href = '../thank-you/';
+          form: 'Quiz form: Test page'
+        }).then(function (sent) {
+          if (sent) {
+            window.location.href = '../thank-you/';
+          } else {
+            JCSLead.failed(document.getElementById('quizContactForm'));
+          }
         });
       }
 

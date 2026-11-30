@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get a Quote | JCS Electrical</title>
+  <meta name="description" content="Tell JCS Electrical what you need. Leave your name, your number and a line about the job. We reply within 24 hours. Serving King, Snohomish &amp; Pierce Counties.">
+  <link rel="canonical" href="https://jcselectricalseattle.com/quote/">
+  <meta property="og:title" content="Get a Quote | JCS Electrical">
+  <meta property="og:description" content="Leave your name, your number and a line about the job. We reply within 24 hours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jcselectricalseattle.com/quote/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f2445'/><polygon points='52.5,22.5 32.5,57.5 47.5,57.5 42.5,77.5 67.5,45 50,45 55,22.5' fill='%23d9c95e'/></svg>">
+  <link rel="stylesheet" href="../css/styles.css?v=4">
+  <style>
+    .quote-page {
+      background: var(--bg-card);
+    }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "intro form" "info form";
+      column-gap: 64px;
+      row-gap: 8px;
+      align-items: start;
+      padding-top: 72px;
+      padding-bottom: 88px;
+    }
+    .quote-intro { grid-area: intro; }
+    .quote-form { grid-area: form; }
+    .quote-info { grid-area: info; }
+    .quote-intro .hero-headline {
+      margin-bottom: 16px;
+    }
+    .quote-lede {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0;
+    }
+    .quote-form .contact-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .quote-form .contact-form .form-control {
+      font-size: 16px;
+    }
+    .quote-note {
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .quote-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "intro" "form" "info";
+        row-gap: 24px;
+        padding-top: 28px;
+        padding-bottom: 48px;
+      }
+      .quote-info .contact-info-list {
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. TOP BANNER -->
+  <div class="emergency-banner">
+    <span class="emergency-dot"></span>
+    <span>LICENSED ELECTRICIANS · CALL NOW: <a href="tel:+14255521502" style="color:inherit; text-decoration:underline;">(425) 552-1502</a></span>
+  </div>
+
+  <!-- 2. SITE HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../" class="logo">
+        <span class="logo-icon"></span>
+        JCS ELECTRICAL
+      </a>
+      <div class="header-actions">
+        <a href="tel:+14255521502" class="phone-link">(425) 552-1502</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. QUOTE FORM -->
+  <main>
+    <section class="quote-page">
+      <div class="container quote-grid">
+
+        <div class="quote-intro">
+          <div class="heading-tag">
+            <div class="heading-tag-line"></div>
+            <span class="heading-tag-text">Get a Quote</span>
+          </div>
+          <h1 class="hero-headline">Tell Us What You Need.</h1>
+          <p class="quote-lede">
+            Leave your name, your number and a line about the job. We reply within 24 hours with an honest, upfront estimate.
+          </p>
+        </div>
+
+        <div class="quote-form">
+          <form class="contact-form" id="quoteForm" data-form="Quote page form">
+            <div>
+              <label for="quoteName">Your name</label>
+              <input type="text" id="quoteName" name="name" required autocomplete="name" placeholder="Full Name" class="form-control">
+            </div>
+            <div>
+              <label for="quotePhone">Phone number</label>
+              <input type="tel" id="quotePhone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="Phone Number" class="form-control">
+            </div>
+            <div>
+              <label for="quoteNotes">What do you need?</label>
+              <textarea id="quoteNotes" name="notes" placeholder="What do you need help with?" rows="4" class="form-control"></textarea>
+            </div>
+            <input type="text" name="company" class="jcs-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn-primary" style="width: 100%;">Send My Quote Request</button>
+            <p class="quote-note">We reply within 24 hours</p>
+          </form>
+        </div>
+
+        <div class="quote-info">
+          <div class="contact-info-list">
+            <div>
+              <div class="info-label">Call or Text</div>
+              <a href="tel:+14255521502" class="info-value-lg">(425) 552-1502</a>
+            </div>
+            <div>
+              <div class="info-label">Service Area</div>
+              <div class="info-value">Serving King, Snohomish &amp; Pierce Counties, WA</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="logo" style="font-size: 20px;">
+          <span class="logo-icon" style="width: 10px; height: 10px;"></span>
+          JCS ELECTRICAL
+        </div>
+        <div style="font-size: 13px; color: #94a3b8; margin-top: 6px; line-height: 1.5;">
+          Woodinville, WA
+        </div>
+      </div>
+      <div class="footer-copy">
+        © 2026 JCS Electrical · Licensed &amp; Insured · License #JCSCOCS770NC<br>
+        <a href="../privacy-policy/" style="color:#94a3b8; margin-right: 12px; text-decoration: underline;">Privacy Policy</a>
+        <a href="../terms-of-service/" style="color:#94a3b8; text-decoration: underline;">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=4"></script>
+</body>
+</html>

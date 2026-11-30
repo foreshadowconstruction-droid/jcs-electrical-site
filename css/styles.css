@@ -1393,3 +1393,31 @@ textarea.form-control {
     font-size: 13px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   LEAD FORMS: bot trap field and the could-not-send message
+   -------------------------------------------------------------------------- */
+.jcs-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jcs-lead-error {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.jcs-lead-error a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

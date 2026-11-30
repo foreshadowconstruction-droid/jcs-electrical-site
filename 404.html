@@ -19,11 +19,13 @@
     var rules = [
       [/^\/home\/?$/, ''],
       [/ev-|charger/, 'ev-charger-installation/'],
+      [/surge|generator|transfer-switch|interlock|battery|backup/, 'backup-power-surge-protection/'],
       [/panel/, 'panel-upgrades/'],
-      [/generator|transfer-switch|interlock|battery|solar|services-offered/, '#services'],
-      [/light|chandelier|recessed|switch|outlet/, 'lighting-outlet-installation/'],
+      [/commercial|tenant-improvement/, 'commercial-electrical/'],
+      [/troubleshoot|repair|breaker|outage|emergency/, 'troubleshooting-repairs/'],
+      [/solar|services-offered|light|chandelier|recessed|switch|outlet/, '#services'],
       [/book-an-appointment|contact|quote/, '#contact'],
-      [/wiring|circuit|remodel|repair|knob-and-tube|240v|heat|fan|hvac|thermostat|pump|hot-tub|doorbell|automation|tenant-improvement/, 'residential-electrician/']
+      [/wiring|circuit|remodel|knob-and-tube|240v|heat|fan|hvac|thermostat|pump|hot-tub|doorbell|automation|residential/, '']
     ];
     for (var i = 0; i < rules.length; i++) {
       if (rules[i][0].test(rel)) {

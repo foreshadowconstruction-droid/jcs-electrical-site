@@ -8,6 +8,22 @@ var JCS_SITE_ROOT = (function () {
   try { return new URL('..', document.currentScript.src).href; } catch (e) { return '/'; }
 })();
 
+// Who a page is for. Each landing page says so on its <body> tag:
+// data-lead-kind="residential" or data-lead-kind="commercial".
+// Shared pages (the quote page) leave it off and get wording that is true for both.
+function jcsLeadKind() {
+  var kind = document.body ? (document.body.getAttribute('data-lead-kind') || '') : '';
+  return (kind === 'residential' || kind === 'commercial') ? kind : '';
+}
+
+// The reply promise: one business day for homeowners, 24 hours for commercial clients.
+function jcsReplyPromise() {
+  var kind = jcsLeadKind();
+  if (kind === 'commercial') return 'within 24 hours';
+  if (kind === 'residential') return 'within one business day';
+  return 'within one business day, or within 24 hours for commercial jobs';
+}
+
 // ---------------------------------------------------------------------------
 // LEADS: the one place that sends every form on the site.
 // JCS_LEAD_URL is the JCS GoHighLevel inbound webhook address (workflow
@@ -103,6 +119,7 @@ var JCSLead = (function () {
       notes: fields.notes || '',
       form: fields.form || 'Website form',
       page: window.location.pathname,
+      leadType: jcsLeadKind(),
       leadSource: touch.leadSource,
       landingPage: touch.landingPage,
       referrer: touch.referrer,
@@ -113,6 +130,8 @@ var JCSLead = (function () {
       utmCampaign: touch.utmCampaign,
       tags: ['Website-Lead', touch.leadSource.replace(/[^A-Za-z0-9]+/g, '-') + '-Lead']
     };
+    // The thank-you page reads this to show the right reply promise.
+    try { window.sessionStorage.setItem('jcs_lead_kind', jcsLeadKind()); } catch (e) {}
     if (!JCS_LEAD_URL) return Promise.resolve(false);
     return fetch(JCS_LEAD_URL, {
       method: 'POST',
@@ -182,6 +201,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const isEvPage = window.location.pathname.includes('ev-charger-installation');
       const evSelectedAttr = isEvPage ? 'selected' : '';
       const relativePrefix = isEvPage ? '../' : './';
+      const isCommercial = jcsLeadKind() === 'commercial';
+      const replyPromise = jcsReplyPromise();
+      const modalTag = isCommercial ? 'COMMERCIAL ELECTRICAL' : 'FAST UPFRONT ESTIMATE';
+      const modalHeading = isCommercial ? 'Request a Bid' : 'Get Your Free Quote';
+      const modalButton = isCommercial ? 'Send My Request' : 'Send My Free Quote Request';
+      const modalThanks = isCommercial
+        ? "Thanks. We'll call you back " + replyPromise + '.'
+        : "Thanks. We'll call you back " + replyPromise + ' about your free quote.';
 
       modalOverlay.innerHTML = `
         <div class="lead-modal-container" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -189,10 +216,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="lead-modal-header">
             <div class="heading-tag" style="margin-bottom: 8px;">
               <div class="heading-tag-line"></div>
-              <span class="heading-tag-text">FAST UPFRONT ESTIMATE</span>
+              <span class="heading-tag-text">${modalTag}</span>
             </div>
-            <h3 class="section-title" id="modalTitle" style="font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 8px; color: var(--text-main);">Get Your Free Quote</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Tell us about your project and we'll get back to you within 24 hours.</p>
+            <h3 class="section-title" id="modalTitle" style="font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 8px; color: var(--text-main);">${modalHeading}</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Tell us about your project and we'll get back to you ${replyPromise}.</p>
           </div>
           
           <form class="contact-form modal-contact-form" id="modalQuoteForm" style="display: flex; flex-direction: column; gap: 16px;">
@@ -202,14 +229,14 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
             <textarea name="notes" placeholder="What do you need help with?" rows="3" class="form-control"></textarea>
             <input type="text" name="company" class="jcs-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit" class="btn-primary" style="width: 100%; font-size: 16px; padding: 16px; justify-content: center; cursor: pointer;">Send My Free Quote Request</button>
-            <p style="font-size: 13px; color: var(--accent-gold); font-weight: 700; margin-top: 4px; text-align: center;">We reply within 24 hours</p>
+            <button type="submit" class="btn-primary" style="width: 100%; font-size: 16px; padding: 16px; justify-content: center; cursor: pointer;">${modalButton}</button>
+            <p style="font-size: 13px; color: var(--accent-gold); font-weight: 700; margin-top: 4px; text-align: center;">We reply ${replyPromise}</p>
           </form>
 
           <div class="form-success-card" id="modalFormSuccessCard" style="display: none; padding: 32px; flex-direction: column; align-items: flex-start; gap: 12px;">
             <div class="avatar-initials" style="font-size: 20px; width: 44px; height: 44px; background: var(--accent-gold); color: var(--accent-text-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;">✓</div>
             <h3 class="section-title" style="font-size: 24px;">Request Received!</h3>
-            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">Thanks. We'll call you back within 24 hours about your free quote.</p>
+            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">${modalThanks}</p>
           </div>
         </div>
       `;
@@ -399,14 +426,14 @@ document.addEventListener('DOMContentLoaded', function () {
     'panel-upgrades': {
       badge: 'UPFRONT-PRICED PANEL REPLACEMENTS',
       headline: 'Stop Tripping Breakers &amp; Safely Power Your Whole Home.',
-      description: 'Upgrade your electrical box to cleanly run heavy appliances, AC units, and EV chargers with guaranteed upfront pricing.',
+      description: 'Upgrade your electrical box to cleanly run heavy appliances, AC units, and EV chargers, with the price in writing before any work starts.',
       formTitle: 'Get Your Panel Upgrade Quote',
       selectValue: 'Panel Upgrades'
     },
     'panel-upgrade': {
       badge: 'UPFRONT-PRICED PANEL REPLACEMENTS',
       headline: 'Stop Tripping Breakers &amp; Safely Power Your Whole Home.',
-      description: 'Upgrade your electrical box to cleanly run heavy appliances, AC units, and EV chargers with guaranteed upfront pricing.',
+      description: 'Upgrade your electrical box to cleanly run heavy appliances, AC units, and EV chargers, with the price in writing before any work starts.',
       formTitle: 'Get Your Panel Upgrade Quote',
       selectValue: 'Panel Upgrades'
     },
@@ -448,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'residential': {
       badge: 'FAMILY-OWNED LICENSED ELECTRICIANS',
       headline: 'Enjoy Safe, Hassle-Free Power With Upfront Pricing.',
-      description: 'No surprise fees, no shortcuts. JCS Electrical keeps your family safe and powered with guaranteed craftsmanship across King &amp; Snohomish Counties.',
+      description: 'No surprise fees, no shortcuts. JCS Electrical keeps your family safe and powered across King and Snohomish Counties, with workmanship covered for two years.',
       formTitle: 'Get Your Free Quote',
       selectValue: ''
     }

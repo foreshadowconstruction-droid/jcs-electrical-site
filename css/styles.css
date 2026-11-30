@@ -1421,3 +1421,73 @@ textarea.form-control {
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* --------------------------------------------------------------------------
+   FAQ LANDING PAGES (11/30/2026)
+   -------------------------------------------------------------------------- */
+/* Answers with more than one paragraph, and links inside answers */
+.faq-answer p + p {
+  margin-top: 12px;
+}
+
+.faq-answer a {
+  color: var(--accent-gold);
+  text-decoration: underline;
+}
+
+/* Heading between a page's own questions and the shared ones */
+.faq-group-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+  text-align: center;
+  margin: 40px 0 20px;
+}
+
+/* A stat tile whose value is words, such as "1 Business Day" */
+.stat-value.stat-value-text {
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+/* Links under the home page service cards */
+.service-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.services-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.services-note a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Safety line under the call button on the troubleshooting page */
+.hero-safety-note {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .stat-value.stat-value-text {
+    font-size: 22px;
+  }
+
+  .faq-group-title {
+    font-size: 21px;
+  }
+}

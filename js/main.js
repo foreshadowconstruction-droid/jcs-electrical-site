@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="form-success-card" id="modalFormSuccessCard" style="display: none; padding: 32px; flex-direction: column; align-items: flex-start; gap: 12px;">
             <div class="avatar-initials" style="font-size: 20px; width: 44px; height: 44px; background: var(--accent-gold); color: var(--accent-text-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;">✓</div>
             <h3 class="section-title" style="font-size: 24px;">Request Received!</h3>
-            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">Thanks. We'll call you back within 24 hours to schedule your free quote.</p>
+            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">Thanks. We'll call you back within 24 hours about your free quote.</p>
           </div>
         </div>
       `;

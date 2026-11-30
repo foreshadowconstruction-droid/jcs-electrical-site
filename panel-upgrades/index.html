@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Electrical Panel Upgrades Seattle & Snohomish | 200 Amp Breaker Box Upgrade | JCS Electrical</title>
-  <meta name="description" content="Licensed &amp; insured electricians for safe, modern panel upgrades &amp; breaker box replacement across King &amp; Snohomish Counties. Upfront pricing, same-day scheduling. Call (425) 552-1502.">
+  <meta name="description" content="Licensed &amp; insured electricians for safe, modern panel upgrades &amp; breaker box replacement across King &amp; Snohomish Counties. Upfront pricing, reply within 24 hours. Call (425) 552-1502.">
 
   <!-- Open Graph / Meta -->
   <meta property="og:title" content="Electrical Panel Upgrades | JCS Electrical">
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/styles.css?v=4">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
   <style>
@@ -436,12 +436,6 @@
       "latitude": 47.7543,
       "longitude": -122.1635
     },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "07:00",
-      "closes": "19:00"
-    },
     "areaServed": [
       "Seattle", "Woodinville", "Bothell", "Kirkland", "Redmond", "Bellevue",
       "Issaquah", "Sammamish", "Snohomish", "Everett", "Lynnwood"
@@ -511,7 +505,7 @@
         <li class="hero-bullet-item"><span class="hero-bullet-check">✓</span> 200A panel upgrades &amp; breaker box replacement</li>
         <li class="hero-bullet-item"><span class="hero-bullet-check">✓</span> Licensed, insured &amp; code-compliant</li>
         <li class="hero-bullet-item"><span class="hero-bullet-check">✓</span> Upfront pricing, no surprises</li>
-        <li class="hero-bullet-item"><span class="hero-bullet-check">✓</span> Same-day quotes, 5.0-star rated</li>
+        <li class="hero-bullet-item"><span class="hero-bullet-check">✓</span> Quotes within 24 hours, 5.0-star rated</li>
       </ul>
       <div class="hero-cta-group">
         <a href="tel:+14255521502" class="btn-secondary">Or call (425) 552-1502</a>
@@ -544,8 +538,8 @@
         <div class="stat-label">Average Rating</div>
       </div>
       <div>
-        <div class="stat-value">Same-Day</div>
-        <div class="stat-label">Quote Response</div>
+        <div class="stat-value">24 hrs</div>
+        <div class="stat-label">Quote Reply</div>
       </div>
     </div>
   </section>
@@ -744,17 +738,13 @@
         </div>
         <h2 class="section-title" style="margin-bottom: 20px;">Request Your Panel Upgrade Quote</h2>
         <p class="about-paragraph">
-          Tell us about your panel or breaker box and we'll respond same-day with an honest, upfront estimate.
+          Tell us about your panel or breaker box and we'll respond within 24 hours with an honest, upfront estimate.
         </p>
 
         <div class="contact-info-list">
           <div>
             <div class="info-label">Call or Text</div>
             <a href="tel:+14255521502" class="info-value-lg">(425) 552-1502</a>
-          </div>
-          <div>
-            <div class="info-label">Hours</div>
-            <div class="info-value">Mon–Sat 7am–7pm · 24/7 Emergency Line</div>
           </div>
           <div>
             <div class="info-label">Service Area</div>
@@ -769,15 +759,16 @@
           <input type="text" required placeholder="Full Name" class="form-control">
           <input type="tel" required placeholder="Phone Number" class="form-control">
           <textarea placeholder="What do you need help with?" rows="4" class="form-control"></textarea>
+          <input type="text" name="company" class="jcs-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-primary" style="width: 100%;">Send My Free Quote Request</button>
-          <p style="font-size: 13px; color: #d9c95e; font-weight: 700; margin-top: 10px; text-align: center;">We respond within 1 business hour</p>
+          <p style="font-size: 13px; color: #d9c95e; font-weight: 700; margin-top: 10px; text-align: center;">We reply within 24 hours</p>
         </form>
 
         <!-- Form Success State -->
         <div class="form-success-card" id="formSuccessCard">
           <div class="avatar-initials" style="font-size: 20px; width: 44px; height: 44px;">✓</div>
           <h3 class="section-title" style="font-size: 24px;">Request Received!</h3>
-          <p class="about-paragraph" style="margin: 0;">Thanks. We'll call you back same-day to schedule your free quote.</p>
+          <p class="about-paragraph" style="margin: 0;">Thanks. We'll call you back within 24 hours to schedule your free quote.</p>
         </div>
       </div>
     </div>
@@ -804,7 +795,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=4"></script>
 
   <!-- Reviews data + render (shared review set) -->
   <script>
@@ -972,41 +963,22 @@
       }
 
       function submitQuiz() {
-        var parts = answers.name.split(' ');
-        var firstName = parts[0] || '';
-        var lastName = parts.slice(1).join(' ') || '';
         var notes = 'Quiz answers. Service: ' + answers.service + ' | Timeline: ' + answers.timeline;
 
-        var webhookPayload = {
-          locationId: 'iDdhTAYwVIzsWgprAeiV',
-          firstName: firstName,
-          lastName: lastName,
+        JCSLead.send({
           name: answers.name,
-          email: answers.email,
           phone: answers.phone,
+          email: answers.email,
           service: answers.service,
           timeline: answers.timeline,
           notes: notes,
-          source: 'Website Quiz Lead Form (Panel Upgrades Hero)',
-          tags: ['Google-Ads-Lead', 'Website-Quiz-Lead'],
-          customFields: [
-            { id: '9zKDPiXPh3tePknC1S16', key: 'contact.service_needed', value: answers.service },
-            { id: 'VneiQBZ00NJvcxZLx9Ei', key: 'contact.job_notes', value: notes }
-          ]
-        };
-
-        var webhookUrl = 'https://services.leadconnectorhq.com/hooks/iDdhTAYwVIzsWgprAeiV/webhook-trigger/7BCqprofFmGXEaJCMxmW';
-
-        var webhookPromise = fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(webhookPayload)
-        }).catch(function (err) {
-          console.warn('Webhook post note:', err);
-        });
-
-        Promise.all([webhookPromise]).finally(function () {
-          window.location.href = '../thank-you/';
+          form: 'Quiz form: Panel Upgrades'
+        }).then(function (sent) {
+          if (sent) {
+            window.location.href = '../thank-you/';
+          } else {
+            JCSLead.failed(document.getElementById('quizContactForm'));
+          }
         });
       }
 

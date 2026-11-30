@@ -8,6 +8,134 @@ var JCS_SITE_ROOT = (function () {
   try { return new URL('..', document.currentScript.src).href; } catch (e) { return '/'; }
 })();
 
+// ---------------------------------------------------------------------------
+// LEADS: the one place that sends every form on the site.
+// JCS_LEAD_URL is the JCS GoHighLevel inbound webhook address. While it is
+// empty, forms send nothing and show the "call or text us" message instead of
+// the thank-you page, so a lead is never lost silently.
+// Never put an API key or token here: this file is public.
+// ---------------------------------------------------------------------------
+var JCS_LEAD_URL = '';
+
+var JCSLead = (function () {
+  var KEY = 'jcs_first_touch';
+
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  // Where this visitor came from, worked out once on the first page they see.
+  function detect() {
+    var q = new URLSearchParams(window.location.search);
+    var ref = document.referrer ? hostOf(document.referrer) : '';
+    if (ref === window.location.hostname.replace(/^www\./, '')) ref = '';
+    var us = (q.get('utm_source') || '').toLowerCase();
+    var um = (q.get('utm_medium') || '').toLowerCase();
+    var paid = /cpc|ppc|paid/.test(um);
+    var src = 'Website';
+
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) src = 'Google Ads';
+    else if (q.get('msclkid')) src = 'Bing Ads';
+    else if (us) {
+      if (/google|gbp/.test(us)) src = paid ? 'Google Ads' : 'Google Business Profile';
+      else if (/bing|microsoft/.test(us)) src = paid ? 'Bing Ads' : 'Bing Places';
+      else if (/facebook|meta|^fb$/.test(us)) src = 'Facebook';
+      else if (/instagram|^ig$/.test(us)) src = 'Instagram';
+      else if (/tiktok/.test(us)) src = 'TikTok';
+      else if (/chatgpt|openai/.test(us)) src = paid ? 'ChatGPT Ads' : 'ChatGPT';
+      else if (/perplexity/.test(us)) src = 'Perplexity';
+      else if (/copilot/.test(us)) src = 'Copilot';
+      else if (/craigslist/.test(us)) src = 'Craigslist';
+      else if (/sign|truck|van|yard/.test(us)) src = 'Sign or direct';
+      else src = us;
+    }
+    else if (/(^|\.)(chatgpt\.com|openai\.com)$/.test(ref)) src = 'ChatGPT';
+    else if (/(^|\.)perplexity\.ai$/.test(ref)) src = 'Perplexity';
+    else if (/^copilot\.microsoft\.com$/.test(ref)) src = 'Copilot';
+    else if (/^gemini\.google\.com$/.test(ref)) src = 'Gemini';
+    else if (/(^|\.)google\.[a-z.]+$/.test(ref)) src = 'Google Search';
+    else if (/(^|\.)bing\.com$/.test(ref)) src = 'Bing Search';
+    else if (/(^|\.)tiktok\.com$/.test(ref)) src = 'TikTok';
+    else if (/(^|\.)instagram\.com$/.test(ref)) src = 'Instagram';
+    else if (/(^|\.)facebook\.com$/.test(ref)) src = 'Facebook';
+    else if (ref) src = 'Referral ' + ref;
+    else if (/\/quote\/?$/.test(window.location.pathname)) src = 'Sign or direct';
+
+    return {
+      leadSource: src,
+      landingPage: window.location.pathname,
+      referrer: ref,
+      gclid: q.get('gclid') || '',
+      msclkid: q.get('msclkid') || '',
+      utmSource: us,
+      utmMedium: um,
+      utmCampaign: q.get('utm_campaign') || ''
+    };
+  }
+
+  function firstTouch() {
+    try {
+      var saved = window.sessionStorage.getItem(KEY);
+      if (saved) return JSON.parse(saved);
+      var touch = detect();
+      window.sessionStorage.setItem(KEY, JSON.stringify(touch));
+      return touch;
+    } catch (e) {
+      return detect();
+    }
+  }
+
+  var touch = firstTouch();
+
+  // Sends one lead. Resolves true only when GoHighLevel accepted it.
+  function send(fields) {
+    var name = (fields.name || '').trim();
+    var parts = name.split(/\s+/);
+    var payload = {
+      firstName: parts[0] || '',
+      lastName: parts.slice(1).join(' '),
+      name: name,
+      phone: (fields.phone || '').trim(),
+      email: (fields.email || '').trim(),
+      service: fields.service || '',
+      timeline: fields.timeline || '',
+      notes: fields.notes || '',
+      form: fields.form || 'Website form',
+      page: window.location.pathname,
+      leadSource: touch.leadSource,
+      landingPage: touch.landingPage,
+      referrer: touch.referrer,
+      gclid: touch.gclid,
+      msclkid: touch.msclkid,
+      utmSource: touch.utmSource,
+      utmMedium: touch.utmMedium,
+      utmCampaign: touch.utmCampaign,
+      tags: ['Website-Lead', touch.leadSource.replace(/[^A-Za-z0-9]+/g, '-') + '-Lead']
+    };
+    if (!JCS_LEAD_URL) return Promise.resolve(false);
+    return fetch(JCS_LEAD_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) { return !!res.ok; }).catch(function () { return false; });
+  }
+
+  // Shown under a form when a lead could not be sent.
+  function failed(formEl) {
+    if (!formEl) return;
+    var btn = formEl.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = false;
+    if (formEl.querySelector('.jcs-lead-error')) return;
+    var box = document.createElement('p');
+    box.className = 'jcs-lead-error';
+    box.setAttribute('role', 'alert');
+    box.innerHTML = 'That did not send. Please call or text <a href="tel:+14255521502">(425) 552-1502</a>.';
+    formEl.appendChild(box);
+  }
+
+  return { send: send, failed: failed, source: touch };
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
 
   // 0. STICKY MOBILE CALL/QUOTE BAR
@@ -63,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <span class="heading-tag-text">FAST UPFRONT ESTIMATE</span>
             </div>
             <h3 class="section-title" id="modalTitle" style="font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 8px; color: var(--text-main);">Get Your Free Quote</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Tell us about your project and we'll get back to you same-day.</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Tell us about your project and we'll get back to you within 24 hours.</p>
           </div>
           
           <form class="contact-form modal-contact-form" id="modalQuoteForm" style="display: flex; flex-direction: column; gap: 16px;">
@@ -72,14 +200,15 @@ document.addEventListener('DOMContentLoaded', function () {
               <input type="tel" name="phone" required placeholder="Phone Number" class="form-control">
             </div>
             <textarea name="notes" placeholder="What do you need help with?" rows="3" class="form-control"></textarea>
+            <input type="text" name="company" class="jcs-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="btn-primary" style="width: 100%; font-size: 16px; padding: 16px; justify-content: center; cursor: pointer;">Send My Free Quote Request</button>
-            <p style="font-size: 13px; color: var(--accent-gold); font-weight: 700; margin-top: 4px; text-align: center;">We respond within 1 business hour</p>
+            <p style="font-size: 13px; color: var(--accent-gold); font-weight: 700; margin-top: 4px; text-align: center;">We reply within 24 hours</p>
           </form>
 
           <div class="form-success-card" id="modalFormSuccessCard" style="display: none; padding: 32px; flex-direction: column; align-items: flex-start; gap: 12px;">
             <div class="avatar-initials" style="font-size: 20px; width: 44px; height: 44px; background: var(--accent-gold); color: var(--accent-text-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;">✓</div>
             <h3 class="section-title" style="font-size: 24px;">Request Received!</h3>
-            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">Thanks. We'll call you back same-day to schedule your free quote.</p>
+            <p class="about-paragraph" style="margin: 0; color: var(--text-muted);">Thanks. We'll call you back within 24 hours to schedule your free quote.</p>
           </div>
         </div>
       `;
@@ -160,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 2. FORM SUBMISSION HANDLER (GHL Webhook + GHL CRM API)
+  // 2. FORM SUBMISSION HANDLER (sends through JCSLead, above)
   function bindFormSubmission(formEl, isModal = false) {
     if (!formEl) return;
 
@@ -179,44 +308,29 @@ document.addEventListener('DOMContentLoaded', function () {
       const service = serviceSelect ? serviceSelect.value : '';
       const notes = notesTextarea ? notesTextarea.value.trim() : '';
 
-      const parts = fullName.split(' ');
-      const firstName = parts[0] || '';
-      const lastName = parts.slice(1).join(' ') || '';
+      // Hidden field real visitors never see. If it is filled, a bot sent this: drop it quietly.
+      const trap = formEl.querySelector('input[name="company"]');
+      if (trap && trap.value) {
+        window.location.href = JCS_SITE_ROOT + 'thank-you/';
+        return;
+      }
 
-      const webhookPayload = {
-        locationId: 'iDdhTAYwVIzsWgprAeiV',
-        firstName: firstName,
-        lastName: lastName,
+      const submitBtn = formEl.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      JCSLead.send({
         name: fullName,
-        email: email,
         phone: phone,
+        email: email,
         service: service,
         notes: notes,
-        source: isModal ? 'Website Lead Form Modal' : 'Website Quote Request Form',
-        tags: ['Google-Ads-Lead', 'Website-Quote-Request'],
-        customFields: [
-          { id: '9zKDPiXPh3tePknC1S16', key: 'contact.service_needed', value: service },
-          { id: 'VneiQBZ00NJvcxZLx9Ei', key: 'contact.job_notes', value: notes }
-        ]
-      };
-
-      const webhookUrl = 'https://services.leadconnectorhq.com/hooks/iDdhTAYwVIzsWgprAeiV/webhook-trigger/62a636e3-8991-4882-af16-4c08d0763081';
-
-      // Post to GoHighLevel Webhook Trigger. Contact upsert + opportunity
-      // creation are handled by a GHL Workflow attached to this webhook,
-      // not by direct authenticated API calls (a Private Integration Token
-      // must never be shipped in client-side JS since it is world-readable).
-      const webhookPromise = fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(webhookPayload)
-      }).catch(function (err) {
-        console.warn('Webhook post note:', err);
-      });
-
-      // Redirect to Thank You page
-      Promise.all([webhookPromise]).finally(function () {
-        window.location.href = JCS_SITE_ROOT + 'thank-you/';
+        form: formEl.getAttribute('data-form') || (isModal ? 'Pop-up quote form' : 'Page quote form')
+      }).then(function (sent) {
+        if (sent) {
+          window.location.href = JCS_SITE_ROOT + 'thank-you/';
+        } else {
+          JCSLead.failed(formEl);
+        }
       });
     });
   }
@@ -310,17 +424,17 @@ document.addEventListener('DOMContentLoaded', function () {
       selectValue: 'EV Charger Install'
     },
     'emergency': {
-      badge: '24/7 EMERGENCY DISPATCH',
+      badge: 'PRIORITY TROUBLESHOOTING',
       headline: 'Get Your Power Restored Fast &amp; Eliminate Fire Hazards.',
-      description: 'Sparking outlets, buzzing breaker boxes, or sudden power outage? Our licensed emergency electricians arrive same-day to make your home safe.',
-      formTitle: 'Request Immediate Emergency Dispatch',
+      description: 'Sparking outlets, buzzing breaker boxes, or sudden power outage? Our licensed electricians find the fault and make your home safe.',
+      formTitle: 'Request Priority Troubleshooting',
       selectValue: 'Emergency Repairs'
     },
     'emergency-electrician': {
-      badge: '24/7 EMERGENCY DISPATCH',
+      badge: 'PRIORITY TROUBLESHOOTING',
       headline: 'Get Your Power Restored Fast &amp; Eliminate Fire Hazards.',
-      description: 'Sparking outlets, buzzing breaker boxes, or sudden power outage? Our licensed emergency electricians arrive same-day to make your home safe.',
-      formTitle: 'Request Immediate Emergency Dispatch',
+      description: 'Sparking outlets, buzzing breaker boxes, or sudden power outage? Our licensed electricians find the fault and make your home safe.',
+      formTitle: 'Request Priority Troubleshooting',
       selectValue: 'Emergency Repairs'
     },
     'lighting-outlets': {

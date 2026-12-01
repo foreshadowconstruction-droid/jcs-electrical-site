@@ -1491,3 +1491,91 @@ textarea.form-control {
     font-size: 21px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   ANSWERS FIRST
+   Jump link under the hero buttons, job picker on the home page hero,
+   and the social links in the footer.
+   -------------------------------------------------------------------------- */
+#faq {
+  scroll-margin-top: 16px;
+}
+
+.hero-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-jump-link:hover {
+  color: var(--accent-gold-hover);
+}
+
+.job-picker {
+  margin: -12px 0 28px;
+}
+
+.job-picker-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.job-picker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.job-picker-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-card);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.job-picker-links a:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.footer-social {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.footer-social a {
+  display: inline-block;
+  padding: 8px 0;
+  margin-left: 10px;
+  color: #94a3b8;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .hero-cta-group .hero-jump-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .job-picker {
+    margin-top: -16px;
+  }
+}

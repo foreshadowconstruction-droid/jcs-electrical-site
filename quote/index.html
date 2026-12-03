@@ -10,6 +10,11 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-11365840463');
+    // Count taps on any call link as a Google Ads "Click to call" conversion.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if (a) gtag('event', 'conversion', {'send_to': 'AW-11365840463/kUOCCOeVwMQdEM_s06sq', 'transport_type': 'beacon'});
+    }, true);
   </script>
   <title>Get a Quote | JCS Electrical</title>
   <meta name="description" content="Tell JCS Electrical what you need. Leave your name, your number and a line about the job. We reply within one business day, or within 24 hours for commercial jobs. Serving King &amp; Snohomish Counties.">

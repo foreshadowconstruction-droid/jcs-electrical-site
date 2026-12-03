@@ -262,6 +262,31 @@
       text-align: center;
       font-weight: 500;
     }
+  
+    /* Hot tub page: sunset hero that melts into the page */
+    .tub-hero { position: relative; overflow: hidden; background: #050d20; isolation: isolate; }
+    .tub-hero__bg { position: absolute; top: 0; right: 0; width: 58%; height: 100%; object-fit: cover; object-position: 50% 64%; z-index: -2;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%);
+      animation: tubDrift 24s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+    .tub-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 45% 40% at 70% 28%, rgba(255,160,100,.16), transparent 70%),
+        radial-gradient(ellipse 35% 25% at 72% 82%, rgba(80,170,255,.14), transparent 70%),
+        linear-gradient(0deg, #050d20 0%, rgba(5,13,32,0) 14%),
+        linear-gradient(180deg, #050d20 0%, rgba(5,13,32,0) 10%); }
+    .tub-hero .hero-section { grid-template-columns: 1fr; min-height: min(86vh, 820px); align-content: center; padding-top: 64px; padding-bottom: 88px; }
+    .tub-hero .hero-section > div { max-width: 560px; }
+    .tub-hero .hero-headline { text-shadow: 0 2px 30px rgba(0,0,0,.5); }
+    @keyframes tubDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .tub-hero__bg { animation: none; } }
+    @media (max-width: 900px) {
+      .tub-hero__bg { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1428 / 1650;
+        -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+      .tub-hero::before { background: radial-gradient(ellipse 70% 30% at 55% 18%, rgba(255,160,100,.14), transparent 70%); }
+      .tub-hero .hero-section { min-height: 0; margin-top: -44px; padding-top: 0; padding-bottom: 56px; }
+    }
   </style>
 
   <!-- Structured Data Schema -->
@@ -468,6 +493,8 @@
   </header>
 
   <!-- 3. HERO SECTION (HOT TUB AND SPA ELECTRICAL) -->
+  <div class="tub-hero">
+    <img class="tub-hero__bg" src="../assets/hot-tub/hot-tub-finished-sunset-hero.jpg" alt="Finished hot tub glowing blue under an orange sunset sky after its electrical hookup by JCS Electrical" fetchpriority="high">
   <section id="hero" class="hero-section container">
     <div>
       <div class="heading-tag">
@@ -489,10 +516,8 @@
         <a href="#faq" class="hero-jump-link">See what is included and common questions <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
-    <div class="hero-image-wrapper">
-      <img src="../assets/hot-tub/hot-tub-finished-sunset.jpg" alt="Finished hot tub filled and running at sunset after its electrical hookup by JCS Electrical" loading="eager">
-    </div>
   </section>
+  </div>
 
   <!-- 4. STATS BAR -->
   <section class="stats-section">

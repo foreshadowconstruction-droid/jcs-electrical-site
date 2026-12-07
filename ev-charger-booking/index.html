@@ -495,6 +495,8 @@ function bookingFields(){
   var lines = ['EV CHARGER BOOKING REQUEST (booking tool)',
     'Requested day: ' + niceDay() + ', crew arrival between ' + radio('win'),
     'Address: ' + $('addr').value.trim() + ', ' + radio('city'),
+    'Phone given: ' + $('phone').value.trim(),
+    'Email given: ' + $('email').value.trim(),
     'Install: ' + (j.conn === 'outlet' ? '240 volt outlet' : 'Wall charger, hardwired'),
     'Mount: ' + (j.loc === 'outdoor' ? 'outside wall' : 'inside the garage'),
     'Distance from panel: ' + j.ft + ' ft' + (j.loc === 'outdoor' ? ' (' + j.out + ' ft outside)' : ''),

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.ico">
+<title>Book Your EV Charger Install | JCS Electrical</title>
+<meta name="description" content="See your EV charger install price and request your install day. JCS Electrical, licensed electrical contractor serving King and Snohomish counties.">
+<!-- Google tag (gtag.js): JCS Electrical Google Ads account -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11365840463"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-11365840463');
+  // Count taps on any call link as a Google Ads "Click to call" conversion.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-11365840463/kUOCCOeVwMQdEM_s06sq', 'transport_type': 'beacon'});
+  }, true);
+</script>
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600 900;font-display:swap;src:url("../assets/fonts/font_3.woff2") format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/font_19.woff2") format('woff2')}
+/* One question per screen, answered by tapping a picture. Phone first. JCS site palette: navy field, gold action. Single dark theme, like the live site. */
+:root{color-scheme:dark;--bg:#0b1730;--card:#13233f;--card2:#182b4d;--ink:#f4f6fb;--muted:#aab5ca;--line:#2c3f63;--gold:#f0cc2e;--gold-ink:#0f1f3d;--good:#6fd39a;--bad:#ff9a91;--head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Inter',-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#leadModal,#stickyMobileCta{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+h1,h2{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:34px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lead-kind="residential">
+
+<style>
+.top{padding-top:16px;padding-bottom:2px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.brand{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.04em}
+.brand b{color:var(--gold)}
+.pill{font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card);white-space:nowrap}
+.pill b{color:var(--gold)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .3s ease}
+.stepno{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:16px}
+</style>
+<div class="wrap top">
+  <div class="toprow"><div class="brand">JCS <b>ELECTRICAL</b></div><div class="pill num" id="pill" hidden></div></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="stepno" id="stepno"></div>
+</div>
+
+<style>
+section[data-step]{padding:6px 0 4px;animation:in .22s ease-out}
+@keyframes in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lead{color:var(--muted);margin:8px 0 0}
+.hint{font-size:13.5px;color:var(--muted)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.choices.one{grid-template-columns:1fr}
+.choice{position:relative;display:block}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.face{display:flex;flex-direction:column;height:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;position:relative}
+.face svg{display:block;width:100%;height:auto;background:var(--card2)}
+.cap{padding:10px 12px 12px}
+.cap b{display:block;font-weight:600;line-height:1.25}
+.cap small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:3px}
+.choice input:checked+.face{border-color:var(--gold);background:#1c2f52}
+.choice input:checked+.face::after{content:"";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16 8' fill='none' stroke='%230f1f3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.choice input:focus-visible+.face{outline:3px solid var(--gold);outline-offset:2px}
+.m{stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g{stroke:var(--gold);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mf{fill:var(--muted)}.gf{fill:var(--gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.tiles .wide{grid-column:1/-1}
+.tile{position:relative;display:block}
+.tile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.tile span{display:flex;flex-direction:column;justify-content:center;min-height:58px;height:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;line-height:1.25}
+.tile small{color:var(--muted);font-weight:400;font-size:13px}
+.tile input:checked+span{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.tile input:checked+span small{color:var(--gold-ink)}
+.tile input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.tiles.center span{align-items:center;text-align:center}
+.dist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;margin-top:18px}
+.dist svg{display:block;width:100%;height:auto}
+.dist text{font-family:var(--head);font-weight:700;font-size:20px;fill:var(--gold);text-anchor:middle}
+.bigrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.bignum{width:132px;text-align:center;font-family:var(--head);font-weight:700;font-size:52px;line-height:1;background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:2px 0;-moz-appearance:textfield}
+.bignum::-webkit-outer-spin-button,.bignum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bignum::placeholder{color:var(--line)}
+.unitw{font-family:var(--head);font-weight:700;font-size:22px;color:var(--muted);text-transform:uppercase}
+.rnd{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer}
+input[type=range]{width:100%;margin:16px 0 0;accent-color:var(--gold);height:32px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.inp{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:50px}
+.field{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.field>label{font-weight:600}
+.pricebox{background:var(--card2);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:18px 18px 16px;margin-top:16px}
+.pricebox .p{font-family:var(--head);font-weight:700;font-size:58px;line-height:1}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16 8' fill='none' stroke='%230b1730' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.ticks li.no{color:var(--muted)}
+.ticks li.no::before{background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 11h8' fill='none' stroke='%23aab5ca' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.err{color:var(--bad);font-weight:500;margin-top:14px}
+.nav{display:flex;gap:10px;position:sticky;bottom:0;z-index:5;margin:8px -16px 22px;padding:14px 16px 14px;background:linear-gradient(to bottom,rgba(11,23,48,0),var(--bg) 30%)}
+.btn{flex:1;min-height:54px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink);font-weight:700;cursor:pointer;padding:10px 14px}
+.btn.back{flex:0 0 92px;background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+.photo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px;text-align:center}
+.photo svg,.photo img{width:190px;height:190px;border-radius:10px;border:1px solid var(--line);background:var(--card2);object-fit:cover;display:block;margin:0 auto}
+.pick{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink);font-weight:700;cursor:pointer;position:relative}
+.pick.added{background:transparent;color:var(--gold)}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.shots{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.shots li{display:flex;gap:12px;align-items:center}
+.shots svg{width:64px;height:64px;flex:0 0 64px;margin:0;border-radius:8px}
+.shots span{font-size:14.5px}
+a.pick{text-decoration:none}
+.err a,.foot a{color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.days small{font-size:13px}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r{text-align:right;font-weight:600;padding-left:12px}
+.lab{font-weight:600}
+.terms{font-size:14.5px;margin:10px 0 0;padding-left:18px}
+.terms li{margin-bottom:8px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:500}
+.agree input{width:24px;height:24px;flex:0 0 24px;margin-top:1px;accent-color:var(--gold)}
+.foot{font-size:13px;color:var(--muted);padding:0 0 36px}
+</style>
+<main class="wrap">
+
+<section data-step="conn">
+  <h1>What are we installing?</h1>
+  <p class="lead">Six quick questions, then you see your price.</p>
+  <div class="choices" role="radiogroup" aria-label="What are we installing">
+    <label class="choice"><input type="radio" name="conn" id="conn_hw" value="hardwired"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><line class="m" x1="10" y1="100" x2="150" y2="100"/><line class="m" x1="72" y1="6" x2="72" y2="18"/><rect class="g" x="54" y="18" width="36" height="50" rx="9"/><circle class="gf" cx="72" cy="32" r="3"/><path class="g" d="M72 68 V76 C72 96 112 96 112 74 V52"/><rect class="g" x="105" y="36" width="14" height="16" rx="4"/></svg>
+      <span class="cap"><b>Wall charger</b><small>Wired straight into the wall</small></span></span></label>
+    <label class="choice"><input type="radio" name="conn" id="conn_out" value="outlet"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><line class="m" x1="10" y1="100" x2="150" y2="100"/><rect class="g" x="50" y="16" width="60" height="70" rx="7"/><circle class="m" cx="80" cy="51" r="22"/><path class="m" d="M75 38 a5 5 0 0 1 10 0 Z"/><line class="m" x1="68" y1="46" x2="68" y2="58"/><line class="m" x1="92" y1="46" x2="92" y2="58"/><line class="m" x1="80" y1="56" x2="80" y2="66"/></svg>
+      <span class="cap"><b>240 volt outlet</b><small>Your charger plugs in</small></span></span></label>
+  </div>
+</section>
+
+<section data-step="loc" hidden>
+  <h2>Where will it go?</h2>
+  <div class="choices" role="radiogroup" aria-label="Where will it go">
+    <label class="choice"><input type="radio" name="loc" id="loc_in" value="indoor"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><line class="m" x1="8" y1="100" x2="152" y2="100"/><path class="m" d="M18 46 L80 14 L142 46"/><path class="m" d="M28 44 V100 M132 44 V100"/><path class="m" d="M42 100 V58 H118 V100"/><rect class="g" x="48" y="66" width="11" height="17" rx="3"/><path class="g" d="M53.5 83 C54 94 66 92 70 88"/><rect class="m" x="70" y="76" width="40" height="18" rx="6"/><circle class="mf" cx="78" cy="85" r="2.5"/><circle class="mf" cx="102" cy="85" r="2.5"/></svg>
+      <span class="cap"><b>Inside the garage</b></span></span></label>
+    <label class="choice"><input type="radio" name="loc" id="loc_out" value="outdoor"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><line class="m" x1="8" y1="100" x2="152" y2="100"/><path class="m" d="M52 46 L100 16 L148 46"/><path class="m" d="M62 42 V100 M138 42 V100"/><rect class="m" x="90" y="62" width="26" height="38"/><rect class="g" x="48" y="58" width="12" height="19" rx="3"/><path class="g" d="M54 77 C54 92 40 92 38 82"/><circle class="m" cx="26" cy="24" r="8"/><path class="m" d="M26 8 V11 M26 37 V40 M10 24 H13 M39 24 H42 M15 13 L17 15 M35 33 L37 35 M15 35 L17 33 M35 15 L37 13"/></svg>
+      <span class="cap"><b>On an outside wall</b></span></span></label>
+  </div>
+</section>
+
+<section data-step="ft" hidden>
+  <h2>How far from your electrical panel?</h2>
+  <p class="lead">Measure along the walls, the way a wire would run. For scale, a car is about 15 feet long.</p>
+  <div class="tiles" role="group" aria-label="Starting points">
+    <label class="tile"><input type="radio" name="ftpre" value="5"><span>Right beside it<small>about 5 feet</small></span></label>
+    <label class="tile"><input type="radio" name="ftpre" value="15"><span>Same wall<small>about 15 feet</small></span></label>
+    <label class="tile"><input type="radio" name="ftpre" value="30"><span>Across the garage<small>about 30 feet</small></span></label>
+    <label class="tile"><input type="radio" name="ftpre" value="60"><span>Other side of the house<small>about 60 feet</small></span></label>
+  </div>
+  <div class="dist">
+    <svg viewBox="0 0 320 84" aria-hidden="true"><line class="m" x1="6" y1="76" x2="314" y2="76"/><rect class="m" x="10" y="16" width="30" height="48" rx="2"/><path class="m" d="M16 26 H34 M16 34 H34 M16 42 H34 M16 50 H34"/><line class="g" id="dLine" x1="40" y1="40" x2="130" y2="40" stroke-dasharray="6 6"/><rect class="g" id="dChg" x="130" y="24" width="18" height="30" rx="5"/><text id="dTxt" x="85" y="28">? ft</text></svg>
+    <div class="bigrow"><button class="rnd" type="button" id="ftMinus" aria-label="One foot less">&minus;</button>
+      <input class="bignum num" id="ft" type="number" inputmode="numeric" min="1" max="200" step="1" placeholder="?" aria-label="Distance from the panel in feet"><span class="unitw">feet</span>
+      <button class="rnd" type="button" id="ftPlus" aria-label="One foot more">+</button></div>
+    <input type="range" id="ftRange" min="1" max="100" step="1" value="1" aria-label="Distance slider">
+    <div class="ends"><span>1 ft</span><span>100 ft</span></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Tap a starting point, then fine tune. Over 100 feet? Type the number in.</p>
+</section>
+
+<section data-step="outft" hidden>
+  <h2>How much of that run is outside?</h2>
+  <p class="lead">Count only the part on the outside of the house.</p>
+  <div class="tiles" role="group" aria-label="Starting points">
+    <label class="tile"><input type="radio" name="outpre" value="2"><span>Straight through the wall<small>about 2 feet</small></span></label>
+    <label class="tile"><input type="radio" name="outpre" value="all"><span>All of it<small id="outAll">the whole run</small></span></label>
+  </div>
+  <div class="dist">
+    <div class="bigrow" style="margin-top:0"><button class="rnd" type="button" id="outMinus" aria-label="One foot less">&minus;</button>
+      <input class="bignum num" id="outFt" type="number" inputmode="numeric" min="0" max="200" step="1" placeholder="?" aria-label="Feet outside"><span class="unitw">feet</span>
+      <button class="rnd" type="button" id="outPlus" aria-label="One foot more">+</button></div>
+    <input type="range" id="outRange" min="0" max="100" step="1" value="0" aria-label="Feet outside slider">
+    <div class="ends"><span>0 ft</span><span id="outMax">100 ft</span></div>
+  </div>
+</section>
+
+<section data-step="walls" hidden>
+  <h2>What do the walls look like along the way?</h2>
+  <div class="choices" role="radiogroup" aria-label="Walls">
+    <label class="choice"><input type="radio" name="walls" id="w_open" value="cable"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><path class="m" d="M10 12 H150 M10 98 H150"/><rect class="m" x="22" y="12" width="10" height="86"/><rect class="m" x="58" y="12" width="10" height="86"/><rect class="m" x="94" y="12" width="10" height="86"/><rect class="m" x="130" y="12" width="10" height="86"/><path class="g" d="M8 56 C24 50 40 62 63 56 S84 50 99 56 S122 62 152 56"/></svg>
+      <span class="cap"><b>Open studs</b><small>You can see the wood framing</small></span></span></label>
+    <label class="choice"><input type="radio" name="walls" id="w_fin" value="pvc"><span class="face">
+      <svg viewBox="0 0 160 110" aria-hidden="true"><rect class="m" x="12" y="10" width="136" height="90"/><path class="m" d="M12 88 H148"/><rect class="m" x="30" y="64" width="9" height="13" rx="1"/><path class="g" d="M12 52 H112 V40"/><path class="g" d="M40 48 V56 M78 48 V56"/><rect class="g" x="103" y="20" width="18" height="20" rx="4"/></svg>
+      <span class="cap"><b>Finished walls</b><small>Drywall or paneling</small></span></span></label>
+  </div>
+  <p class="hint" style="margin-top:12px">On finished walls we run a neat conduit on the surface. We do not open or repair drywall.</p>
+</section>
+
+<section data-step="brand" hidden>
+  <h2>What brand is your electrical panel?</h2>
+  <p class="lead">The name is on the panel door or on the label inside it.</p>
+  <div class="tiles" role="radiogroup" aria-label="Panel brand">
+    <label class="tile wide"><input type="radio" name="brand" value="UNSURE"><span>Not sure<small>We will read it from your photo</small></span></label>
+    <label class="tile"><input type="radio" name="brand" value="HOM"><span>Square D<small>Homeline</small></span></label>
+    <label class="tile"><input type="radio" name="brand" value="QO"><span>Square D<small>QO</small></span></label>
+    <label class="tile"><input type="radio" name="brand" value="BR"><span>Eaton<small>BR</small></span></label>
+    <label class="tile"><input type="radio" name="brand" value="CH"><span>Eaton<small>CH, Cutler-Hammer</small></span></label>
+    <label class="tile"><input type="radio" name="brand" value="SIEMENS"><span>Siemens</span></label>
+    <label class="tile"><input type="radio" name="brand" value="GE"><span>GE</span></label>
+    <label class="tile wide"><input type="radio" name="brand" value="OTHER"><span>Something else</span></label>
+  </div>
+</section>
+
+<section data-step="city" hidden>
+  <h2>Which city is the home in?</h2>
+  <p class="lead">Last question. We serve King and Snohomish counties.</p>
+  <div class="field"><input class="inp" id="cityFilter" type="search" placeholder="Type to find your city" aria-label="Find your city" autocomplete="off"></div>
+  <div class="tiles" id="cities" role="radiogroup" aria-label="City" style="margin-top:12px"></div>
+</section>
+
+<section data-step="price" hidden>
+  <h2 id="priceHead">Your price</h2>
+  <p class="lead" id="priceWait">Working out your price.</p>
+  <div class="pricebox" id="priceBox" hidden>
+    <div class="p num" id="price"></div>
+    <div class="small muted" id="priceSub" style="margin-top:6px"></div>
+  </div>
+  <p class="lead" id="handNote" hidden></p>
+  <ul class="ticks" id="ticks"></ul>
+  <p class="lead" id="depLine" hidden></p>
+</section>
+
+<section data-step="day" hidden>
+  <h2>Pick your install day</h2>
+  <div class="tiles center days" id="days" role="radiogroup" aria-label="Install day"></div>
+  <p class="hint" style="margin-top:12px">We call you before your visit to confirm the day and your price.</p>
+</section>
+
+<section data-step="time" hidden>
+  <h2>When should the crew arrive?</h2>
+  <p class="lead" id="timeLead"></p>
+  <div class="tiles center" role="radiogroup" aria-label="Arrival time">
+    <label class="tile"><input type="radio" name="win" value="6 and 8 AM"><span>6 to 8 AM<small>Early morning</small></span></label>
+    <label class="tile"><input type="radio" name="win" value="8 and 10 AM"><span>8 to 10 AM<small>Morning</small></span></label>
+    <label class="tile"><input type="radio" name="win" value="10 AM and 12 PM"><span>10 AM to 12 PM<small>Late morning</small></span></label>
+    <label class="tile"><input type="radio" name="win" value="12 and 2 PM"><span>12 to 2 PM<small>Afternoon</small></span></label>
+  </div>
+</section>
+
+<section data-step="you" hidden>
+  <h2>Where do we send your confirmation?</h2>
+  <div class="field"><label for="name">Full name</label><input class="inp" id="name" autocomplete="name"></div>
+  <div class="field"><label for="phone">Mobile phone</label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+  <div class="field"><label for="email">Email</label><input class="inp" id="email" type="email" inputmode="email" autocomplete="email"></div>
+  <div class="field"><label for="addr">Street address of the install</label><input class="inp" id="addr" autocomplete="street-address"></div>
+</section>
+
+<section data-step="has" hidden>
+  <h2>Do you have your charger yet?</h2>
+  <div class="tiles center" role="radiogroup" aria-label="Charger on hand">
+    <label class="tile"><input type="radio" name="has" id="has_y" value="yes"><span>Yes<small>or it is on the way</small></span></label>
+    <label class="tile"><input type="radio" name="has" id="has_n" value="no"><span>Not yet</span></label>
+  </div>
+  <p class="lead" id="hasHint" hidden>We install the Tesla Wall Connector and the ChargePoint Home Flex. You buy the charger and have it delivered to your home. It needs to be there on install day.</p>
+</section>
+
+<section data-step="review" hidden>
+  <h2 id="revHead">Review and reserve</h2>
+  <table><tbody id="sumBody"></tbody></table>
+  <p class="lab" style="margin:18px 0 0">What is included</p>
+  <p class="small muted" id="incl" style="margin:6px 0 0"></p>
+  <p class="lab" style="margin:18px 0 0" id="termsLab">Before you reserve</p>
+  <ul class="terms" id="terms"></ul>
+  <label class="agree"><input type="checkbox" id="agree"><span id="agreeTxt">I have read these terms and want to reserve my install.</span></label>
+</section>
+
+<section data-step="done" hidden>
+  <h2>Request received</h2>
+  <p class="lead" id="doneText"></p>
+  <div class="photo" style="text-align:left">
+    <p class="lab" style="margin:0">One more step: text us three photos</p>
+    <p class="hint" style="margin:4px 0 0">They let our electrician check your price and arrive with the right parts.</p>
+    <ul class="shots"><li><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="26" y="12" width="60" height="88" rx="3" fill="none" stroke="#f0cc2e" stroke-width="2"/><rect x="34" y="20" width="44" height="8" fill="#aab5ca"/><g fill="#aab5ca"><rect x="34" y="34" width="20" height="6"/><rect x="58" y="34" width="20" height="6"/><rect x="34" y="44" width="20" height="6"/><rect x="58" y="44" width="20" height="6"/><rect x="34" y="54" width="20" height="6"/><rect x="58" y="54" width="20" height="6"/><rect x="34" y="64" width="20" height="6"/><rect x="58" y="64" width="20" height="6"/><rect x="34" y="74" width="20" height="6"/><rect x="58" y="74" width="20" height="6"/></g><path d="M86 12 L104 20 L104 92 L86 100" fill="none" stroke="#aab5ca" stroke-width="2"/></svg><span>Your panel with the door open, every breaker in the frame</span></li><li><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="14" y="14" width="84" height="84" rx="3" fill="none" stroke="#aab5ca" stroke-width="2"/><rect x="26" y="30" width="60" height="44" fill="none" stroke="#f0cc2e" stroke-width="2"/><g stroke="#aab5ca" stroke-width="2"><line x1="32" y1="40" x2="80" y2="40"/><line x1="32" y1="48" x2="72" y2="48"/><line x1="32" y1="56" x2="80" y2="56"/><line x1="32" y1="64" x2="62" y2="64"/></g></svg><span>The label inside the panel door, close enough to read</span></li><li><svg viewBox="0 0 112 112" aria-hidden="true"><line x1="8" y1="96" x2="104" y2="96" stroke="#aab5ca" stroke-width="2"/><rect x="20" y="16" width="72" height="80" fill="none" stroke="#aab5ca" stroke-width="2"/><rect x="44" y="34" width="24" height="34" rx="5" fill="none" stroke="#f0cc2e" stroke-width="2" stroke-dasharray="5 4"/><path d="M56 68 C56 84 74 78 78 90" fill="none" stroke="#f0cc2e" stroke-width="2" stroke-dasharray="5 4"/></svg><span>The spot where the charger goes</span></li></ul>
+    <a class="pick" id="smsBtn" href="sms:+14255521502">Text photos to (425) 552-1502</a>
+  </div>
+</section>
+
+<p class="err" id="err" role="alert" hidden></p>
+<div class="nav" id="nav">
+  <button class="btn back" id="backBtn" type="button">Back</button>
+  <button class="btn" id="nextBtn" type="button">Next</button>
+</div>
+<p class="foot">JCS Electrical, Woodinville, WA. License JCSCOCS770NC. Questions? Call or text <a href="tel:+14255521502">(425) 552-1502</a>. <a href="../privacy-policy/">Privacy</a> and <a href="../terms-of-service/">terms</a>.</p>
+</main>
+
+<script src="../js/main.js?v=5"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function radio(n){ var e = document.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : ''; }
+function usd(c){ return '$' + (c/100).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// Cities in the service area. Those in OWN issue their own electrical permits, and their fees are not loaded yet,
+// so those bookings are confirmed by phone before any payment.
+var OWN = ['Bellevue','Burien','Des Moines','Everett','Federal Way','Kirkland','Lynnwood','Marysville','Mercer Island','Mountlake Terrace','Normandy Park','Redmond','Renton','Sammamish','SeaTac','Seattle','Tukwila'];
+var LNI = ['Arlington','Auburn','Bothell','Brier','Carnation','Duvall','Edmonds','Issaquah','Kenmore','Kent','Lake Forest Park','Lake Stevens','Maple Valley','Mill Creek','Monroe','Mukilteo','Newcastle','North Bend','Shoreline','Snohomish','Snoqualmie','Stanwood','Woodinville'];
+var ELSEWHERE = 'Somewhere else in King or Snohomish County';
+OWN.concat(LNI).sort().concat([ELSEWHERE]).forEach(function(c){
+  var l = el('label', 'tile' + (c === ELSEWHERE ? ' wide' : '')), i = el('input'); i.type = 'radio'; i.name = 'city'; i.value = c;
+  l.appendChild(i); l.appendChild(el('span', '', c)); l.setAttribute('data-city', c.toLowerCase()); $('cities').appendChild(l);
+});
+$('cityFilter').addEventListener('input', function(){
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll('#cities label').forEach(function(l){ var c = l.getAttribute('data-city'); l.hidden = !!q && c.indexOf(q) < 0 && c !== ELSEWHERE.toLowerCase(); });
+});
+
+var SERVICE_CALL = 14900, PERMIT_LINE = 16880;
+// PAY_ONLINE: false until a card processor is connected. While false, every booking is a request:
+// nothing is charged here, and the deposit is collected on the confirmation call.
+var PAY_ONLINE = false;
+var cache = {}, priceCents = null, priceState = 'none', cur = 'conn', priceSeen = false, sending = false;
+function payNow(){ return PAY_ONLINE && priceState === 'instant'; }
+
+// One screen per step. A step with a "when" only shows if it applies.
+var STEPS = [
+  { id:'conn', q:1, auto:'conn' }, { id:'loc', q:1, auto:'loc' }, { id:'ft', q:1 },
+  { id:'outft', q:1, when:function(){ return radio('loc') === 'outdoor'; } },
+  { id:'walls', q:1, auto:'walls' }, { id:'brand', q:1, auto:'brand' }, { id:'city', q:1, auto:'city' },
+  { id:'price', label:'Your price' },
+  { id:'day', label:'Your day', auto:'day' }, { id:'time', label:'Your day', auto:'win' },
+  { id:'you', label:'Your details' }, { id:'has', label:'Your charger', auto:'has' },
+  { id:'review', label:'Last step' }, { id:'done', label:'Done' }
+];
+function active(){ return STEPS.filter(function(s){ return !s.when || s.when(); }); }
+function stepOf(id){ return STEPS.filter(function(s){ return s.id === id; })[0]; }
+
+function job(){
+  var loc = radio('loc'), ft = Math.round(Number($('ft').value) || 0), out = loc === 'outdoor' ? Math.max(0, Math.round(Number($('outFt').value) || 0)) : 0;
+  return { conn: radio('conn'), ft: ft, loc: loc, out: Math.min(out, ft), walls: radio('walls'), brand: radio('brand') };
+}
+function ownCity(){ return OWN.indexOf(radio('city')) >= 0; }
+function handReason(j){ return j.ft > 100 ? 'Runs over 100 feet are priced by hand.' : j.out > 50 ? 'More than 50 feet outside is priced by hand.' : j.brand === 'OTHER' ? 'We price that panel brand by hand once we see your photos.' : ''; }
+
+function fetchTable(key){
+  if (cache[key]) return Promise.resolve(cache[key]);
+  return fetch('data/' + key + '.json').then(function(r){ if (!r.ok) throw new Error('price file'); return r.json(); }).then(function(d){ cache[key] = d; return d; });
+}
+function warm(){ var j = job(); if (j.conn && j.walls && j.brand && j.brand !== 'OTHER') fetchTable(j.conn + '-' + j.walls + '-' + j.brand).catch(function(){}); }
+
+function ticks(items){ $('ticks').innerHTML = ''; items.forEach(function(x){ var li = el('li', x[1] ? 'no' : '', x[0]); $('ticks').appendChild(li); }); }
+function included(j){
+  return [[ 'Electrical permit and inspection' ], [ 'A new dedicated 240 volt circuit in copper' ],
+    [ j.conn === 'outlet' ? 'The outlet and its safety breaker, tested' : 'Your charger mounted, connected and tested' ],
+    [ 'The charger itself is not included', 1 ]];
+}
+function showPrice(){
+  var j = job(); priceCents = null; priceState = 'none';
+  $('priceBox').hidden = true; $('handNote').hidden = true; $('depLine').hidden = true; $('priceWait').hidden = false; $('ticks').innerHTML = '';
+  $('priceHead').textContent = 'Your price'; $('nextBtn').hidden = true;
+  function hand(msg){ priceState = 'hand'; $('priceWait').hidden = true; $('priceHead').textContent = 'We will call you with your price';
+    $('handNote').textContent = msg + ' Keep going to hold your day. No payment is taken until you agree to the price.'; $('handNote').hidden = false; ready('Pick my install day'); }
+  function ready(t){ if (cur !== 'price') return; $('nextBtn').textContent = t; $('nextBtn').hidden = false; pill(); }
+  var why = handReason(j); if (why) return hand(why);
+  fetchTable(j.conn + '-' + j.walls + '-' + j.brand).then(function(d){
+    var c = j.loc === 'outdoor' ? d.out[j.ft-1][Math.min(j.out, d.out[j.ft-1].length-1)] : d.in[j.ft-1];
+    priceCents = c; priceState = ownCity() ? 'estimate' : 'instant'; priceSeen = true;
+    $('priceWait').hidden = true;
+    $('priceHead').textContent = ownCity() ? 'Your estimated price' : 'Your price';
+    $('price').textContent = usd(c);
+    $('priceSub').textContent = ownCity() ? 'plus tax. Your city issues its own permit, so we confirm the final price by phone.' : 'plus tax, permit and inspection included.';
+    $('priceBox').hidden = false; ticks(included(j));
+    $('depLine').textContent = ownCity() ? 'Pick your day now. No payment is taken until we confirm your price.' : PAY_ONLINE ? 'Hold your install day today with a 50% deposit of ' + usd(Math.round(c/2)) + '.' : 'Pick your day now. No payment is taken today. Your 50% deposit of ' + usd(Math.round(c/2)) + ' is due when we call to confirm your day.';
+    $('depLine').hidden = false; ready('Pick my install day');
+  }).catch(function(){ hand('We could not load your price just now.'); });
+}
+function pill(){
+  var ix = active().map(function(s){ return s.id; }), after = ix.indexOf(cur) > ix.indexOf('price') && cur !== 'done';
+  $('pill').hidden = !(after && priceCents != null);
+  if (priceCents != null) { $('pill').innerHTML = ''; $('pill').appendChild(el('b', '', usd(priceCents))); $('pill').appendChild(document.createTextNode(' plus tax')); }
+}
+
+// Distance: a preset tap, the slider, the buttons and the typed number all drive one value.
+function drawDist(){
+  var ft = Math.round(Number($('ft').value) || 0), x = 62 + Math.min(Math.max(ft, 0), 100) * 2.3;
+  if (!(ft > 0)) x = 130;
+  $('dChg').setAttribute('x', x); $('dLine').setAttribute('x2', x); $('dTxt').setAttribute('x', (40 + x) / 2); $('dTxt').textContent = ft > 0 ? ft + ' ft' : '? ft';
+}
+function setFt(v, from){
+  v = Math.max(1, Math.min(200, Math.round(v))); if (from !== 'input') $('ft').value = v; $('ftRange').value = Math.min(v, 100);
+  if (from !== 'preset') document.querySelectorAll('input[name="ftpre"]').forEach(function(r){ r.checked = Number(r.value) === v; });
+  drawDist(); syncOut();
+}
+function syncOut(){
+  var ft = job().ft, max = Math.max(ft, 0); $('outRange').max = max; $('outMax').textContent = max + ' ft'; $('outAll').textContent = max > 0 ? max + ' feet' : 'the whole run';
+  if ($('outFt').value !== '' && Number($('outFt').value) > max) { $('outFt').value = max; }
+  if ($('outFt').value !== '') $('outRange').value = $('outFt').value;
+}
+function setOut(v, from){
+  var max = job().ft; v = Math.max(0, Math.min(max, Math.round(v))); if (from !== 'input') $('outFt').value = v; $('outRange').value = v;
+  if (from !== 'preset') document.querySelectorAll('input[name="outpre"]').forEach(function(r){ r.checked = false; });
+}
+$('ftRange').addEventListener('input', function(){ setFt(Number(this.value)); });
+$('ft').addEventListener('input', function(){ if (this.value === '') { drawDist(); return; } setFt(Number(this.value), 'input'); });
+$('ftMinus').addEventListener('click', function(){ setFt((Number($('ft').value) || 2) - 1); });
+$('ftPlus').addEventListener('click', function(){ setFt((Number($('ft').value) || 0) + 1); });
+document.querySelectorAll('input[name="ftpre"]').forEach(function(r){ r.addEventListener('change', function(){ setFt(Number(this.value), 'preset'); }); });
+$('outRange').addEventListener('input', function(){ setOut(Number(this.value)); });
+$('outFt').addEventListener('input', function(){ if (this.value !== '') setOut(Number(this.value), 'input'); });
+$('outMinus').addEventListener('click', function(){ setOut((Number($('outFt').value) || 1) - 1); });
+$('outPlus').addEventListener('click', function(){ setOut((Number($('outFt').value) || 0) + 1); });
+document.querySelectorAll('input[name="outpre"]').forEach(function(r){ r.addEventListener('change', function(){ setOut(this.value === 'all' ? job().ft : Number(this.value), 'preset'); }); });
+
+// Install days: the first one offered is two business days out. Monday to Friday.
+function businessDays(){
+  var out = [], d = new Date(); d.setHours(0,0,0,0); var skipped = 0;
+  while (skipped < 2) { d.setDate(d.getDate()+1); if (d.getDay() !== 0 && d.getDay() !== 6) skipped++; }
+  while (out.length < 12) { if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+businessDays().forEach(function(d, i){
+  var iso = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+  var l = el('label', 'tile'), inp = el('input'); inp.type = 'radio'; inp.name = 'day'; inp.id = 'day' + i; inp.value = iso; inp.setAttribute('data-nice', WD[d.getDay()] + ', ' + MO[d.getMonth()] + ' ' + d.getDate());
+  var s = el('span'); s.appendChild(el('small', '', WD[d.getDay()])); s.appendChild(document.createTextNode(MO[d.getMonth()] + ' ' + d.getDate()));
+  l.appendChild(inp); l.appendChild(s); $('days').appendChild(l);
+});
+function niceDay(){ var e = document.querySelector('input[name="day"]:checked'); return e ? e.getAttribute('data-nice') : ''; }
+
+function answered(id){
+  var j = job();
+  switch (id) {
+    case 'conn': return !!j.conn; case 'loc': return !!j.loc; case 'ft': return j.ft > 0; case 'outft': return $('outFt').value !== '';
+    case 'walls': return !!j.walls; case 'brand': return !!j.brand; case 'city': return !!radio('city'); case 'price': return priceState !== 'none';
+    case 'day': return !!radio('day'); case 'time': return !!radio('win'); case 'has': return !!radio('has');
+  }
+  return true;
+}
+function validate(id){
+  if (id === 'you') { if ($('name').value.trim().length < 3) return 'Enter your full name.'; if ($('phone').value.replace(/\D/g,'').length < 10) return 'Enter a 10 digit phone number.'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return 'Enter a valid email.'; if ($('addr').value.trim().length < 5) return 'Enter the street address.'; return ''; }
+  if (id === 'review') return $('agree').checked ? '' : 'Tick the box to agree to the terms.';
+  if (answered(id)) return '';
+  return ({ conn:'Tap the one you want installed.', loc:'Tap where it will go.', ft:'Tap a starting point or set the distance.', outft:'Set how many feet are outside.', walls:'Tap the wall type.', brand:'Tap your panel brand, or Not sure.', city:'Tap your city.', price:'One moment, your price is loading.', day:'Tap a day.', time:'Tap an arrival time.', has:'Tell us whether you have your charger.' })[id] || '';
+}
+
+function review(){
+  var j = job(), inst = payNow(), priced = priceState === 'instant';
+  var what = (j.conn === 'outlet' ? '240 volt charging outlet' : 'Wall charger, wired in') + ', ' + j.ft + ' ft from the panel, ' + (j.loc === 'outdoor' ? 'outside wall' : 'inside the garage');
+  var rows = [['Install', what], ['Day', niceDay() + ', crew arrives between ' + radio('win')], ['Home', $('addr').value.trim() + ', ' + radio('city')]];
+  if (priceCents != null) rows.push([priced ? 'Price' : 'Estimated price', usd(priceCents) + ' plus tax']);
+  if (inst) rows.push(['Deposit due today (50%)', usd(Math.round(priceCents/2))]);
+  else if (priced) rows.push(['Deposit (50%), due when we confirm', usd(Math.round(priceCents/2))]);
+  $('revHead').textContent = inst ? 'Review and reserve' : 'Review and request';
+  $('termsLab').textContent = inst ? 'Before you reserve' : 'Before you send this';
+  $('agreeTxt').textContent = inst ? 'I have read these terms and want to reserve my install.' : 'I have read this and want to request my install day.';
+  $('sumBody').innerHTML = ''; rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', '', r[0])); tr.appendChild(el('td', 'r num', r[1])); $('sumBody').appendChild(tr); });
+  $('incl').textContent = 'A load check of your panel, a new dedicated 240 volt circuit with copper wiring, ' + (j.conn === 'outlet' ? 'the outlet with its safety breaker, ' : 'mounting and connecting your charger, setup, ') + 'testing, labeling, and the electrical permit and inspection. Not included: the charger itself, panel upgrades, trenching, and drywall repair or painting.';
+  var t = [];
+  t.push('Your price is based on the photos and measurements you send us. We review them before your visit and call you if anything changes the price, such as a full panel that needs room made for the new breaker. If the price changes and you would rather not go ahead, you get your full deposit back.');
+  if (inst) {
+    t.push('Cancel two or more days before your visit and your deposit is refunded in full, less the permit if we have already pulled it.');
+    t.push('Cancel inside two days, or decline the work once our electrician is at your home, and we keep a ' + usd(SERVICE_CALL) + ' service call fee plus the ' + usd(PERMIT_LINE) + ' permit cost. The rest of your deposit is refunded.');
+    t.push('The balance is due when the work is complete. Sales tax is added on your final invoice.');
+  } else t.push(priced ? 'No payment is taken today. We call you to confirm your day and your price. Your 50% deposit is due on that call.' : 'No payment is taken today. We call you to confirm your day and your price before any deposit is due.');
+  t.push('Your charger needs to be at your home on install day.');
+  $('terms').innerHTML = ''; t.forEach(function(x){ $('terms').appendChild(el('li', '', x)); });
+}
+
+// The booking goes to the office through the same GoHighLevel lead form every page on this site uses.
+function bookingFields(){
+  var j = job(), priced = priceState === 'instant';
+  var lines = ['EV CHARGER BOOKING REQUEST (booking tool)',
+    'Requested day: ' + niceDay() + ', crew arrival between ' + radio('win'),
+    'Address: ' + $('addr').value.trim() + ', ' + radio('city'),
+    'Install: ' + (j.conn === 'outlet' ? '240 volt outlet' : 'Wall charger, hardwired'),
+    'Mount: ' + (j.loc === 'outdoor' ? 'outside wall' : 'inside the garage'),
+    'Distance from panel: ' + j.ft + ' ft' + (j.loc === 'outdoor' ? ' (' + j.out + ' ft outside)' : ''),
+    'Walls: ' + (j.walls === 'cable' ? 'open studs (cable)' : 'finished (surface PVC conduit)'),
+    'Panel brand: ' + ({ UNSURE:'not sure', HOM:'Square D Homeline', QO:'Square D QO', BR:'Eaton BR', CH:'Eaton CH', SIEMENS:'Siemens', GE:'GE', OTHER:'something else' })[j.brand],
+    'Has the charger: ' + (radio('has') === 'yes' ? 'yes, or on the way' : 'not yet'),
+    'Price shown: ' + (priceCents != null ? usd(priceCents) + ' plus tax' + (priced ? '' : ' (ESTIMATE, city permit fee not included)') : 'none, price by hand'),
+    'Deposit: ' + (priced ? usd(Math.round(priceCents/2)) + ' (50%), not paid, collect on the confirmation call' : 'none quoted yet'),
+    'Permit: ' + (ownCity() ? 'city program, confirm the fee' : 'L&I'),
+    'Photos: client was asked to text three photos to the business line',
+    'Client agreed to the terms shown on the booking page.'];
+  return { name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(), service: 'EV Charger Installation',
+    timeline: niceDay() + ', between ' + radio('win'), notes: lines.join('\n'), form: 'EV booking tool' };
+}
+function finish(){
+  $('doneText').textContent = 'Thank you, ' + $('name').value.trim().split(/\s+/)[0] + '. We will call you within one business day to confirm your day and your price.';
+  $('smsBtn').href = 'sms:+14255521502?&body=' + encodeURIComponent('Photos for my EV charger install. ' + $('name').value.trim());
+  try { if (window.gtag) gtag('event', 'conversion', { 'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq' }); } catch (e) {}
+}
+function fail(){
+  var e = $('err'); e.textContent = 'That did not send. Please call or text '; var a = el('a', '', '(425) 552-1502'); a.href = 'tel:+14255521502'; e.appendChild(a); e.appendChild(document.createTextNode('.')); e.hidden = false;
+}
+function submit(){
+  if (sending) return; sending = true; $('nextBtn').disabled = true; $('nextBtn').textContent = 'Sending';
+  var done = function(ok){ sending = false; $('nextBtn').disabled = false; if (ok) go(1); else { nav(); fail(); } };
+  if (!window.JCSLead) return done(false);
+  JCSLead.send(bookingFields()).then(done, function(){ done(false); });
+}
+
+// Tap screens move on by themselves, so Next only shows there once an answer exists (for example after Back).
+function nav(){
+  var s = stepOf(cur), list = active(), i = list.map(function(x){ return x.id; }).indexOf(cur);
+  $('backBtn').hidden = i === 0 || cur === 'done';
+  var t = 'Next', hide = false;
+  if (cur === 'done') hide = true;
+  else if (cur === 'price') { hide = priceState === 'none'; t = 'Pick my install day'; }
+  else if (cur === 'review') t = payNow() ? 'Reserve and pay ' + usd(Math.round(priceCents/2)) + ' deposit' : 'Request my install day';
+  else if (s.auto) hide = !answered(cur);
+  $('nextBtn').hidden = hide; $('nextBtn').textContent = t;
+  $('nav').hidden = $('backBtn').hidden && $('nextBtn').hidden;
+}
+function show(){
+  var list = active(), ids = list.map(function(x){ return x.id; }), i = ids.indexOf(cur), s = list[i];
+  document.querySelectorAll('[data-step]').forEach(function(x){ x.hidden = x.getAttribute('data-step') !== cur; });
+  $('bar').style.width = Math.round(100 * (i + 1) / list.length) + '%';
+  var qs = list.filter(function(x){ return x.q; });
+  $('stepno').textContent = s.q ? 'Question ' + (qs.indexOf(s) + 1) + ' of ' + qs.length : s.label;
+  $('err').hidden = true;
+  if (cur === 'outft') syncOut();
+  if (cur === 'city') warm();
+  if (cur === 'time') $('timeLead').textContent = niceDay() + '. Pick a two hour arrival window.';
+  if (cur === 'review') review();
+  if (cur === 'done') finish();
+  nav(); pill();
+  if (cur === 'price') showPrice();
+  window.scrollTo(0, 0);
+}
+function go(d){
+  var ids = active().map(function(x){ return x.id; }), i = ids.indexOf(cur) + d;
+  cur = ids[Math.max(0, Math.min(ids.length - 1, i))]; show();
+}
+$('nextBtn').addEventListener('click', function(){ var e = validate(cur); if (e) { $('err').textContent = e; $('err').hidden = false; return; } if (cur === 'review') return submit(); go(1); });
+$('backBtn').addEventListener('click', function(){ go(-1); });
+
+// A tap or click on a picture answers the question and moves on. Keyboard choices wait for Next.
+var pointer = false, timer = null;
+document.addEventListener('pointerdown', function(){ pointer = true; }, true);
+document.addEventListener('keydown', function(){ pointer = false; }, true);
+document.addEventListener('change', function(e){
+  var s = stepOf(cur), n = e.target.name;
+  $('err').hidden = true;
+  if (n === 'has') $('hasHint').hidden = radio('has') !== 'no';
+  if (n === 'loc' && radio('loc') !== 'outdoor') { $('outFt').value = ''; }
+  if (s.auto && n === s.auto) {
+    var stay = n === 'has' && radio('has') === 'no';
+    if (pointer && !stay) { clearTimeout(timer); var at = cur; timer = setTimeout(function(){ if (cur === at) go(1); }, 240); }
+  }
+  nav();
+});
+document.addEventListener('input', function(){ if (sending) return; $('err').hidden = true; nav(); });
+drawDist(); show();
+})();
+</script>
+</body>
+</html>

@@ -168,7 +168,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const bar = document.createElement('div');
     bar.className = 'sticky-mobile-cta';
     bar.id = 'stickyMobileCta';
-    bar.innerHTML = `
+    // A page can set data-price-href on <body> to send its main button to an
+    // online price page instead of the pop-up form.
+    const priceHref = document.body.getAttribute('data-price-href');
+    bar.innerHTML = priceHref
+      ? `
+      <a href="tel:+14255521502" class="btn-secondary">Call Now</a>
+      <a href="${priceHref}" class="btn-primary" data-no-modal>Get My Price</a>
+    `
+      : `
       <a href="tel:+14255521502" class="btn-secondary">Call Now</a>
       <a href="#contact" class="btn-primary">Get Quote</a>
     `;
@@ -203,10 +211,20 @@ document.addEventListener('DOMContentLoaded', function () {
       const relativePrefix = isEvPage ? '../' : './';
       const isCommercial = jcsLeadKind() === 'commercial';
       const replyPromise = jcsReplyPromise();
-      const modalTag = isCommercial ? 'COMMERCIAL ELECTRICAL' : 'FAST UPFRONT ESTIMATE';
-      const modalHeading = isCommercial ? 'Request a Bid' : 'Get Your Free Quote';
-      const modalButton = isCommercial ? 'Send My Request' : 'Send My Free Quote Request';
-      const modalThanks = isCommercial
+      // data-modal="contact" on <body> turns the pop-up into a contact form with
+      // a call button, for pages whose quote button goes to an online price page.
+      const isContact = !isCommercial && document.body.getAttribute('data-modal') === 'contact';
+      const modalTag = isCommercial ? 'COMMERCIAL ELECTRICAL' : (isContact ? 'QUESTIONS FIRST?' : 'FAST UPFRONT ESTIMATE');
+      const modalHeading = isCommercial ? 'Request a Bid' : (isContact ? 'Contact Us' : 'Get Your Free Quote');
+      const modalButton = isCommercial ? 'Send My Request' : (isContact ? 'Send My Message' : 'Send My Free Quote Request');
+      const modalIntro = isContact
+        ? 'Call us, or send a message and we will get back to you ' + replyPromise + '.'
+        : "Tell us about your project and we'll get back to you " + replyPromise + '.';
+      const modalCall = isContact
+        ? '<a href="tel:+14255521502" class="btn-secondary" style="width: 100%; justify-content: center; margin-bottom: 16px;">Call (425) 552-1502</a>'
+        : '';
+      const modalFormName = isContact ? ' data-form="Pop-up contact form"' : '';
+      const modalThanks = (isCommercial || isContact)
         ? "Thanks. We'll call you back " + replyPromise + '.'
         : "Thanks. We'll call you back " + replyPromise + ' about your free quote.';
 
@@ -219,10 +237,10 @@ document.addEventListener('DOMContentLoaded', function () {
               <span class="heading-tag-text">${modalTag}</span>
             </div>
             <h3 class="section-title" id="modalTitle" style="font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 8px; color: var(--text-main);">${modalHeading}</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Tell us about your project and we'll get back to you ${replyPromise}.</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">${modalIntro}</p>
           </div>
-          
-          <form class="contact-form modal-contact-form" id="modalQuoteForm" style="display: flex; flex-direction: column; gap: 16px;">
+          ${modalCall}
+          <form class="contact-form modal-contact-form" id="modalQuoteForm"${modalFormName} style="display: flex; flex-direction: column; gap: 16px;">
             <div class="form-row-2">
               <input type="text" name="name" required placeholder="Full Name" class="form-control">
               <input type="tel" name="phone" required placeholder="Phone Number" class="form-control">
@@ -303,6 +321,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // Don't intercept if it's a phone link or form submit button
       if (btn.tagName === 'BUTTON' && btn.type === 'submit') return;
       if (btn.getAttribute('href') && btn.getAttribute('href').startsWith('tel:')) return;
+      if (btn.hasAttribute('data-no-modal')) return;
 
       btn.addEventListener('click', function (e) {
         e.preventDefault();

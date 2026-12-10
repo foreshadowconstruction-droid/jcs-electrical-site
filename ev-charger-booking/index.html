@@ -326,8 +326,8 @@ function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.cla
 
 // Cities in the service area. Those in OWN issue their own electrical permits, and their fees are not loaded yet,
 // so those bookings are confirmed by phone before any payment.
-var OWN = ['Bellevue','Burien','Des Moines','Everett','Federal Way','Kirkland','Lynnwood','Marysville','Mercer Island','Mountlake Terrace','Normandy Park','Redmond','Renton','Sammamish','SeaTac','Seattle','Tukwila'];
-var LNI = ['Arlington','Auburn','Bothell','Brier','Carnation','Duvall','Edmonds','Issaquah','Kenmore','Kent','Lake Forest Park','Lake Stevens','Maple Valley','Mill Creek','Monroe','Mukilteo','Newcastle','North Bend','Shoreline','Snohomish','Snoqualmie','Stanwood','Woodinville'];
+var OWN = ['Bellevue','Everett','Kirkland','Lynnwood','Marysville','Mercer Island','Mountlake Terrace','Redmond','Sammamish','Seattle'];
+var LNI = ['Arlington','Bothell','Brier','Carnation','Duvall','Edmonds','Issaquah','Kenmore','Lake Forest Park','Lake Stevens','Mill Creek','Monroe','Mukilteo','Newcastle','North Bend','Shoreline','Snohomish','Snoqualmie','Stanwood','Woodinville'];
 var ELSEWHERE = 'Somewhere else in King or Snohomish County';
 OWN.concat(LNI).sort().concat([ELSEWHERE]).forEach(function(c){
   var l = el('label', 'tile' + (c === ELSEWHERE ? ' wide' : '')), i = el('input'); i.type = 'radio'; i.name = 'city'; i.value = c;

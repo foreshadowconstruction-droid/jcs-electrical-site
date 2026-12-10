@@ -435,10 +435,12 @@ $('outPlus').addEventListener('click', function(){ setOut((Number($('outFt').val
 document.querySelectorAll('input[name="outpre"]').forEach(function(r){ r.addEventListener('change', function(){ setOut(this.value === 'all' ? job().ft : Number(this.value), 'preset'); }); });
 
 // Install days: the first one offered is two business days out. Monday to Friday.
+// Closed Dec 24 and 25 every year (owner, 12/10). Open on other holidays.
+function openDay(d){ return d.getDay() !== 0 && d.getDay() !== 6 && !(d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25)); }
 function businessDays(){
   var out = [], d = new Date(); d.setHours(0,0,0,0); var skipped = 0;
-  while (skipped < 2) { d.setDate(d.getDate()+1); if (d.getDay() !== 0 && d.getDay() !== 6) skipped++; }
-  while (out.length < 12) { if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d)); d.setDate(d.getDate()+1); }
+  while (skipped < 2) { d.setDate(d.getDate()+1); if (openDay(d)) skipped++; }
+  while (out.length < 12) { if (openDay(d)) out.push(new Date(d)); d.setDate(d.getDate()+1); }
   return out;
 }
 var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

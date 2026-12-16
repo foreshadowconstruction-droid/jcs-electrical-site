@@ -137,7 +137,13 @@ var JCSLead = (function () {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
-    }).then(function (res) { return !!res.ok; }).catch(function () { return false; });
+    }).then(function (res) {
+      // Mark a real, accepted lead. The thank-you page counts a Google Ads
+      // conversion only when this mark is there, so bots, refreshes and
+      // direct visits to that page are not counted as leads.
+      if (res.ok) { try { window.sessionStorage.setItem('jcs_lead_sent', '1'); } catch (e) {} }
+      return !!res.ok;
+    }).catch(function () { return false; });
   }
 
   // Shown under a form when a lead could not be sent.

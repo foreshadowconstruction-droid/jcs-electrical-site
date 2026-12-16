@@ -320,7 +320,7 @@ td.r{text-align:right;font-weight:600;padding-left:12px}
 <p class="foot">JCS Electrical, Woodinville, WA. License JCSCOCS770NC. Questions? Call or text <a href="tel:+14255521502">(425) 552-1502</a>. <a href="../privacy-policy/">Privacy</a> and <a href="../terms-of-service/">terms</a>.</p>
 </main>
 
-<script src="../js/main.js?v=5"></script>
+<script src="../js/main.js?v=7"></script>
 <script>
 (function(){
 'use strict';
@@ -382,17 +382,28 @@ function included(j){
     [ j.conn === 'outlet' ? 'The outlet and its safety breaker, tested' : 'Your charger mounted, connected and tested' ],
     [ 'The charger itself is not included', 1 ]];
 }
+// Google Analytics funnel events (not Google Ads conversions): who started the
+// questions and who saw a price, so people who leave after the price are visible.
+var jcsSeen = {};
+function track(name, params){
+  if (jcsSeen[name]) return; jcsSeen[name] = true;
+  var p = { 'send_to': 'G-195N7PRDMW', 'service': 'ev_charger' };
+  for (var k in (params || {})) p[k] = params[k];
+  try { if (window.gtag) gtag('event', name, p); } catch (e) {}
+}
 function showPrice(){
   var j = job(); priceCents = null; priceState = 'none';
   $('priceBox').hidden = true; $('handNote').hidden = true; $('depLine').hidden = true; $('priceWait').hidden = false; $('ticks').innerHTML = '';
   $('priceHead').textContent = 'Your price'; $('nextBtn').hidden = true;
   function hand(msg){ priceState = 'hand'; $('priceWait').hidden = true; $('priceHead').textContent = 'We will call you with your price';
-    $('handNote').textContent = msg + ' Keep going to hold your day. No payment is taken until you agree to the price.'; $('handNote').hidden = false; ready('Pick my install day'); }
+    $('handNote').textContent = msg + ' Keep going to hold your day. No payment is taken until you agree to the price.'; $('handNote').hidden = false; ready('Pick my install day');
+    track('price_by_hand'); }
   function ready(t){ if (cur !== 'price') return; $('nextBtn').textContent = t; $('nextBtn').hidden = false; pill(); }
   var why = handReason(j); if (why) return hand(why);
   fetchTable(j.conn + '-' + j.walls + '-' + j.brand).then(function(d){
     var c = j.loc === 'outdoor' ? d.out[j.ft-1][Math.min(j.out, d.out[j.ft-1].length-1)] : d.in[j.ft-1];
     priceCents = c; priceState = ownCity() ? 'estimate' : 'instant'; priceSeen = true;
+    track('price_shown', { 'price_type': priceState, 'value': c / 100, 'currency': 'USD' });
     $('priceWait').hidden = true;
     $('priceHead').textContent = ownCity() ? 'Your estimated price' : 'Your price';
     $('price').textContent = usd(c);
@@ -524,6 +535,7 @@ function finish(){
   var fr = document.getElementById('inline-ZeOpekubniCoe4ySLtiQ');
   if (fr && !fr.src) { fr.src = 'https://api.leadconnectorhq.com/widget/form/ZeOpekubniCoe4ySLtiQ'; var sc = document.createElement('script'); sc.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(sc); }
   $('smsBtn').href = 'sms:+14255521502?&body=' + encodeURIComponent('Photos for my EV charger install. ' + $('name').value.trim());
+  try { window.sessionStorage.removeItem('jcs_lead_sent'); } catch (e) {}
   try { if (window.gtag) gtag('event', 'conversion', { 'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq' }); } catch (e) {}
   try { if (window.gtag) gtag('event', 'generate_lead', { 'send_to': 'G-195N7PRDMW' }); } catch (e) {}
 }
@@ -566,6 +578,7 @@ function show(){
   window.scrollTo(0, 0);
 }
 function go(d){
+  if (d > 0) track('calc_start');
   var ids = active().map(function(x){ return x.id; }), i = ids.indexOf(cur) + d;
   cur = ids[Math.max(0, Math.min(ids.length - 1, i))]; show();
 }

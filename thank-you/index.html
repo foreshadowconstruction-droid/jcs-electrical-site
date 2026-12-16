@@ -19,10 +19,22 @@
       }
     }, true);
   </script>
-  <!-- Google Ads conversion: quote request received -->
+  <!-- Google Ads conversion: quote request received.
+       Counted once, and only when a form on this site was really sent (js/main.js
+       leaves the jcs_lead_sent mark). A refresh, a direct visit or a bot sent here
+       by the spam trap is not a lead. If the browser blocks storage we still count,
+       so a real lead is never missed. -->
   <script>
-    gtag('event', 'conversion', {'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq'});
-    gtag('event', 'generate_lead', {'send_to': 'G-195N7PRDMW'});
+    (function () {
+      var sent = false;
+      try {
+        sent = window.sessionStorage.getItem('jcs_lead_sent') === '1';
+        window.sessionStorage.removeItem('jcs_lead_sent');
+      } catch (e) { sent = true; }
+      if (!sent) return;
+      gtag('event', 'conversion', {'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq'});
+      gtag('event', 'generate_lead', {'send_to': 'G-195N7PRDMW'});
+    })();
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -100,6 +112,9 @@
       <a href="tel:+14255521502" class="btn-primary" style="font-size: 18px; padding: 16px 32px;">
         Call (425) 552-1502 Now
       </a>
+      <p style="color: var(--text-muted); font-size: 15px; margin: 20px 0 0;">
+        Have photos of the job? <a href="sms:+14255521502?&body=Photos%20for%20my%20quote%20request." style="color: inherit; text-decoration: underline;">Text them to (425) 552-1502</a> so we have them when we review your request.
+      </p>
     </div>
 
     <!-- What Happens Next Grid -->

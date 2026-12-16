@@ -269,7 +269,7 @@ td.r{text-align:right;font-weight:600;padding-left:12px}
 </div>
 <p class="foot">JCS Electrical, Woodinville, WA. License JCSCOCS770NC. Questions? Call or text <a href="tel:+14255521502">(425) 552-1502</a>. <a href="../privacy-policy/">Privacy</a> and <a href="../terms-of-service/">terms</a>.</p>
 </main>
-<script src="../js/main.js?v=5"></script>
+<script src="../js/main.js?v=7"></script>
 <script>
 (function(){
 'use strict';
@@ -356,11 +356,21 @@ $('gFt').addEventListener('input', function(){ var v = Number(this.value); if (v
 $('gRange').addEventListener('input', function(){ setGround('ft', Number(this.value), 'range'); });
 $('gMinus').addEventListener('click', function(){ setGround('ft', (gFt || 2) - 1, 'btn'); });
 $('gPlus').addEventListener('click', function(){ setGround('ft', (gFt || 0) + 1, 'btn'); });
+// Google Analytics funnel events (not Google Ads conversions): who started the
+// questions and who saw a price, so people who leave after the price are visible.
+var jcsSeen = {};
+function track(name, params){
+  if (jcsSeen[name]) return; jcsSeen[name] = true;
+  var p = { 'send_to': 'G-195N7PRDMW', 'service': 'panel_change' };
+  for (var k in (params || {})) p[k] = params[k];
+  try { if (window.gtag) gtag('event', name, p); } catch (e) {}
+}
 function showPrice(){
   var why = handReason(), hand = !!why;
   $('priced').hidden = hand; $('byhand').hidden = !hand; $('priceHead').textContent = hand ? 'We price this one by hand' : 'Your price';
-  if (hand){ $('handWhy').textContent = why; return; }
+  if (hand){ $('handWhy').textContent = why; track('price_by_hand'); return; }
   priceSeen = true;
+  track('price_shown', { 'price_type': ownCity() ? 'estimate' : 'instant', 'value': priceCents() / 100, 'currency': 'USD' });
   $('price').textContent = usd(priceCents());
   $('priceSub').textContent = ownCity() ? 'plus tax. Your city issues its own permit, so we confirm the final price by phone.' : 'plus tax, permit and inspection included.';
   var t = $('ticks'); t.innerHTML = '';
@@ -415,6 +425,7 @@ function bookingFields(){
 function finish(){
   $('doneText').textContent = 'Thank you, ' + $('name').value.trim().split(/\s+/)[0] + '. We will call you within one business day' + (handReason() ? ' with your price.' : ' to confirm your walkthrough and your price.');
   $('smsBtn').href = 'sms:+14255521502?&body=' + encodeURIComponent('Photos for my panel change. ' + $('name').value.trim());
+  try { window.sessionStorage.removeItem('jcs_lead_sent'); } catch (e) {}
   try { if (window.gtag) gtag('event', 'conversion', { 'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq' }); } catch (e) {}
   try { if (window.gtag) gtag('event', 'generate_lead', { 'send_to': 'G-195N7PRDMW' }); } catch (e) {}
 }
@@ -471,6 +482,7 @@ function show(){
   window.scrollTo(0, 0);
 }
 function go(d){
+  if (d > 0) track('calc_start');
   var ids = active().map(function(x){ return x.id; }), i = ids.indexOf(cur) + d;
   cur = ids[Math.max(0, Math.min(ids.length - 1, i))]; show();
 }

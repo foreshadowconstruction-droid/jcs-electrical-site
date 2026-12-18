@@ -18,6 +18,12 @@
     tool_abandon         left a price tool before the last step
     faq_open             a question was opened
     scroll_depth         25, 50 and 75 percent of the page (Analytics does 90 itself)
+
+  Details use a small set of names so Analytics needs only four custom
+  dimensions: form_name, last_field, step and link_location. Button text,
+  link address and scroll percent use names Analytics already knows
+  (link_text, link_url, percent_scrolled). The page address tells which
+  price tool an event came from.
 */
 (function () {
   'use strict';
@@ -74,7 +80,7 @@
     if (faq) {
       var item = faq.closest('.faq-item');
       if (!item || !item.classList.contains('is-open')) {
-        send('faq_open', { faq_question: clean(faq.textContent, 100).replace(/\s*[+\-]$/, '') });
+        send('faq_open', { link_text: clean(faq.textContent, 100).replace(/\s*[+\-]$/, '') });
       }
       return;
     }
@@ -94,7 +100,7 @@
 
     if (isCta) {
       lastCta = clean(el.textContent, 60) || clean(el.getAttribute('aria-label'), 60);
-      send('cta_click', { cta_text: lastCta, cta_location: where(el), link_url: href ? target(href) : '' });
+      send('cta_click', { link_text: lastCta, link_location: where(el), link_url: href ? target(href) : '' });
       return;
     }
 
@@ -131,7 +137,7 @@
     s.touched[s.last] = 1;
     if (!s.started) {
       s.started = true;
-      send('lead_form_start', { form_name: s.name, first_field: s.last, form_location: where(i.form) });
+      send('lead_form_start', { form_name: s.name, last_field: s.last, link_location: where(i.form) });
     }
   }, true);
 
@@ -167,7 +173,7 @@
       var now = m.classList.contains('is-active');
       if (now === open) return;
       open = now;
-      if (now) { send('quote_popup_open', { opened_from: lastCta }); return; }
+      if (now) { send('quote_popup_open', { link_text: lastCta }); return; }
       var f = m.querySelector('form');
       var s = f ? stateOf(f) : null;
       if (s && s.sent) return;
@@ -194,7 +200,7 @@
       tool.seen[id] = 1;
       tool.last = id;
       tool.order++;
-      send('tool_step', { tool_name: tool.name, step: id, step_number: tool.order });
+      send('tool_step', { step: id, step_number: tool.order });
     }
     mark();
     var o = new MutationObserver(mark);
@@ -204,7 +210,7 @@
     if (err) {
       new MutationObserver(function () {
         if (!err.hidden && clean(err.textContent)) {
-          send('tool_error', { tool_name: tool.name, step: tool.last, message: clean(err.textContent, 90) });
+          send('tool_error', { step: tool.last, link_text: clean(err.textContent, 90) });
         }
       }).observe(err, { attributes: true, attributeFilter: ['hidden'] });
     }
@@ -224,7 +230,7 @@
       for (var i = 0; i < marks.length; i++) {
         if (pct >= marks[i] && !hit[marks[i]]) {
           hit[marks[i]] = 1;
-          send('scroll_depth', { percent: marks[i] });
+          send('scroll_depth', { percent_scrolled: marks[i] });
         }
       }
     });
@@ -243,7 +249,7 @@
       }
     }
     if (tool && tool.last && tool.last !== 'done' && tool.order > 1) {
-      send('tool_abandon', { tool_name: tool.name, last_step: tool.last, steps_seen: tool.order });
+      send('tool_abandon', { step: tool.last, step_number: tool.order });
     }
   }
   window.addEventListener('pagehide', leaving);

@@ -1464,6 +1464,29 @@ textarea.form-control {
   text-decoration: underline;
 }
 
+/* The whole service tile is clickable: the tile's one link is stretched
+   over the tile, so there is still a single link for keyboards and screen readers. */
+.service-card:has(> .service-link) {
+  position: relative;
+  cursor: pointer;
+}
+
+.service-card > .service-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.service-card > .service-link:focus-visible {
+  outline: none;
+}
+
+.service-card > .service-link:focus-visible::after {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 .services-note {
   text-align: center;
   margin-top: 32px;

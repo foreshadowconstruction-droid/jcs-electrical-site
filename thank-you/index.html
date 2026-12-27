@@ -23,15 +23,16 @@
   <!-- Google Ads conversion: quote request received.
        Counted once, and only when a form on this site was really sent (js/main.js
        leaves the jcs_lead_sent mark). A refresh, a direct visit or a bot sent here
-       by the spam trap is not a lead. If the browser blocks storage we still count,
-       so a real lead is never missed. -->
+       by the spam trap is not a lead. If the browser blocks storage we do not count:
+       the lead itself is already in GoHighLevel, and a browser that blocks storage
+       also blocks the ad click cookie, so Google Ads could not credit it anyway. -->
   <script>
     (function () {
       var sent = false;
       try {
         sent = window.sessionStorage.getItem('jcs_lead_sent') === '1';
         window.sessionStorage.removeItem('jcs_lead_sent');
-      } catch (e) { sent = true; }
+      } catch (e) { sent = false; }
       if (!sent) return;
       gtag('event', 'conversion', {'send_to': 'AW-11365840463/T2nECKTj8PwYEM_s06sq'});
       gtag('event', 'generate_lead', {'send_to': 'G-195N7PRDMW'});

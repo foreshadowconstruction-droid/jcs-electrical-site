@@ -104,8 +104,20 @@ var JCSLead = (function () {
 
   var touch = firstTouch();
 
+  // A phone number we can call back: at least 10 digits.
+  function validPhone(phone) {
+    return String(phone || '').replace(/\D/g, '').length >= 10;
+  }
+
+  // A second tap while a lead is still sending is ignored (it gets a promise
+  // that never settles), so one request never becomes two leads.
+  var inFlight = null;
+
   // Sends one lead. Resolves true only when GoHighLevel accepted it.
   function send(fields) {
+    if (inFlight) return new Promise(function () {});
+    // Safety net. Each form checks the number first and asks for a fix.
+    if (!validPhone(fields.phone)) return Promise.resolve(false);
     var name = (fields.name || '').trim();
     var parts = name.split(/\s+/);
     var payload = {
@@ -133,7 +145,7 @@ var JCSLead = (function () {
     // The thank-you page reads this to show the right reply promise.
     try { window.sessionStorage.setItem('jcs_lead_kind', jcsLeadKind()); } catch (e) {}
     if (!JCS_LEAD_URL) return Promise.resolve(false);
-    return fetch(JCS_LEAD_URL, {
+    inFlight = fetch(JCS_LEAD_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -143,7 +155,8 @@ var JCSLead = (function () {
       // direct visits to that page are not counted as leads.
       if (res.ok) { try { window.sessionStorage.setItem('jcs_lead_sent', '1'); } catch (e) {} }
       return !!res.ok;
-    }).catch(function () { return false; });
+    }).catch(function () { return false; }).then(function (ok) { inFlight = null; return ok; });
+    return inFlight;
   }
 
   // Shown under a form when a lead could not be sent.
@@ -159,7 +172,7 @@ var JCSLead = (function () {
     formEl.appendChild(box);
   }
 
-  return { send: send, failed: failed, source: touch };
+  return { send: send, failed: failed, validPhone: validPhone, source: touch };
 })();
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -366,6 +379,17 @@ document.addEventListener('DOMContentLoaded', function () {
       if (trap && trap.value) {
         window.location.href = JCS_SITE_ROOT + 'thank-you/';
         return;
+      }
+
+      // Ask for a number we can call back before anything is sent.
+      if (phoneInput) {
+        if (!JCSLead.validPhone(phone)) {
+          phoneInput.setCustomValidity('Please enter a 10 digit phone number.');
+          phoneInput.reportValidity();
+          phoneInput.addEventListener('input', function () { phoneInput.setCustomValidity(''); }, { once: true });
+          return;
+        }
+        phoneInput.setCustomValidity('');
       }
 
       const submitBtn = formEl.querySelector('button[type="submit"]');

@@ -1091,7 +1091,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=7"></script>
+  <script src="../js/main.js?v=8"></script>
 
   <!-- Reviews slider (shared review set, js/reviews.js) -->
   <script src="../js/reviews.js?v=1"></script>
@@ -1185,7 +1185,7 @@
             '<input type="text" placeholder="Full Name" class="form-control" id="quizName">' +
             '<input type="tel" placeholder="Phone Number" class="form-control" id="quizPhone">' +
             '<input type="email" placeholder="Email Address (optional)" class="form-control" id="quizEmail">' +
-            '<div class="quiz-error" id="quizError">Please enter your name and phone number.</div>' +
+            '<div class="quiz-error" id="quizError">Please enter your name and a 10 digit phone number.</div>' +
             '<button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Get My Free Quote</button>' +
           '</form>' +
           '<button type="button" class="quiz-back" id="quizBack2">← Back</button>';
@@ -1199,7 +1199,7 @@
           var email = document.getElementById('quizEmail').value.trim();
           var errorEl = document.getElementById('quizError');
 
-          if (!name || !phone) {
+          if (!name || !JCSLead.validPhone(phone)) {
             errorEl.classList.add('is-visible');
             return;
           }
